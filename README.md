@@ -124,7 +124,7 @@ Update: `claude plugin marketplace update banner-loop`. Remove: `claude plugin u
 ## Writing a new scene
 
 Copy a scene (`concept_cable_trays.py` is the cleanest reference) and use the helpers in `scenes/lib.py`:
-`parse_args`, `reset_scene`, `setup_render`, `make_pbr`, `make_tiled_pbr`, `add_area_light`, `look_at`. Keep Blender-version differences inside `lib.py`.
+`parse_args`, `reset_scene`, `setup_render`, `make_pbr`, `make_tiled_pbr`, `add_area_light`, `look_at`, and for the look `set_view` (AgX Punchy), `add_glare` (bloom), `set_denoise`. Keep Blender-version differences inside `lib.py`.
 Rules: no text/logos, calm dark centre, integer periods over the loop, fixed seed.
 
 Other formats: read the size with `lib.loop_size()` (set by `loop.sh --size`), set `scene.render.resolution_x/y` from it and

@@ -124,7 +124,7 @@ claude plugin install banner-loop@banner-loop
 ## 새 씬 만들기
 
 기존 씬을 복사하고(`concept_cable_trays.py`가 가장 깔끔한 예) `scenes/lib.py`의 헬퍼를 씁니다:
-`parse_args`, `reset_scene`, `setup_render`, `make_pbr`, `make_tiled_pbr`, `add_area_light`, `look_at`.
+`parse_args`, `reset_scene`, `setup_render`, `make_pbr`, `make_tiled_pbr`, `add_area_light`, `look_at`, 룩은 `set_view`(AgX Punchy), `add_glare`(블룸), `set_denoise`.
 Blender 버전별 차이는 `lib.py` 안에서만 처리합니다.
 규칙: 글자·로고 없음, 가운데는 어둡고 차분하게, 루프 동안 정수 주기, 시드 고정.
 

@@ -541,3 +541,137 @@ def place_template(tpl, parent):
 def drop_template(tpl):
     for o in tpl["all"]:
         bpy.data.objects.remove(o, do_unlink=True)
+
+
+# --- look helpers (bloom, AgX look, denoise) used by newer scenes ---
+
+def set_view(scene, view="AgX", looks=("AgX - Punchy",), exposure=0.0, fallback=(("Filmic", ("Medium High Contrast",)),)):
+    """View transform + look (default AgX Punchy, fallback Filmic Medium High Contrast). The enum list can show only
+    'NONE' in background mode, so each candidate is tried directly."""
+    vs = scene.view_settings
+    for v, lk in ((view, looks),) + tuple(fallback):
+        try:
+            vs.view_transform = v
+        except TypeError:
+            continue
+        for name in tuple(lk) + ("None",):
+            try:
+                vs.look = name
+                break
+            except TypeError:
+                continue
+        break
+    vs.exposure = exposure
+    return vs.view_transform, vs.look
+
+
+def add_glare(scene, kind="Bloom", threshold=1.0, strength=1.0, size=0.5, quality="High", saturation=None, gain=None, sat=None):
+    """One compositor glare stage (bloom). sat=k: linear saturation boost around luminance (offsets AgX desaturation);
+    gain=(r,g,b): colour multiply after it (per-shot colour match).
+    Blender 5.x: compositing_node_group + socket inputs; 4.x and older: scene.node_tree + properties."""
+    try:
+        if hasattr(scene, "compositing_node_group"):
+            ng = bpy.data.node_groups.new("Comp", "CompositorNodeTree")
+            ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+            rl = ng.nodes.new("CompositorNodeRLayers")
+            gl = ng.nodes.new("CompositorNodeGlare")
+            vals = {"Type": kind, "Quality": quality, "Threshold": threshold, "Strength": strength, "Size": size}
+            if saturation is not None:
+                vals["Saturation"] = saturation
+            for k, v in vals.items():
+                if k in gl.inputs:
+                    try:
+                        gl.inputs[k].default_value = v
+                    except (TypeError, ValueError):
+                        if k == "Type":
+                            gl.inputs[k].default_value = "Fog Glow"
+            o = ng.nodes.new("NodeGroupOutput")
+            ng.links.new(rl.outputs["Image"], gl.inputs["Image"])
+            out = gl.outputs[0]
+            if sat is not None and abs(sat - 1.0) > 1e-4:
+                bw = ng.nodes.new("CompositorNodeRGBToBW")
+                ng.links.new(out, bw.inputs[0])
+                sm = ng.nodes.new("ShaderNodeMix")
+                sm.data_type = "RGBA"
+                sm.blend_type = "MIX"
+                sm.clamp_factor = False
+                sm.inputs[0].default_value = sat
+                cin = [i for i in sm.inputs if i.type == "RGBA"]
+                ng.links.new(bw.outputs[0], cin[0])
+                ng.links.new(out, cin[1])
+                out = [x for x in sm.outputs if x.type == "RGBA"][0]
+            if gain is not None:
+                mx = ng.nodes.new("ShaderNodeMix")
+                mx.data_type = "RGBA"
+                mx.blend_type = "MULTIPLY"
+                mx.inputs[0].default_value = 1.0
+                cin = [i for i in mx.inputs if i.type == "RGBA"]
+                ng.links.new(out, cin[0])
+                cin[1].default_value = tuple(gain[:3]) + (1.0,)
+                out = [x for x in mx.outputs if x.type == "RGBA"][0]
+            ng.links.new(out, o.inputs[0])
+            scene.compositing_node_group = ng
+        else:
+            scene.use_nodes = True
+            nt = scene.node_tree
+            for n in list(nt.nodes):
+                nt.nodes.remove(n)
+            rl = nt.nodes.new("CompositorNodeRLayers")
+            gl = nt.nodes.new("CompositorNodeGlare")
+            for t in (kind.upper().replace(" ", "_"), "FOG_GLOW"):
+                try:
+                    gl.glare_type = t
+                    break
+                except TypeError:
+                    continue
+            gl.quality = quality.upper()
+            gl.threshold = threshold
+            gl.mix = max(-1.0, min(1.0, strength - 1.0))
+            gl.size = max(6, min(9, int(round(6 + size * 3))))
+            co = nt.nodes.new("CompositorNodeComposite")
+            nt.links.new(rl.outputs["Image"], gl.inputs["Image"])
+            out = gl.outputs[0]
+            if sat is not None and abs(sat - 1.0) > 1e-4:
+                hs = nt.nodes.new("CompositorNodeHueSat")      # 4.x: approximation (saturation clamps above 1)
+                nt.links.new(out, hs.inputs["Image"])
+                hs.inputs["Saturation"].default_value = sat
+                out = hs.outputs[0]
+            if gain is not None:
+                mx = nt.nodes.new("CompositorNodeMixRGB")
+                mx.blend_type = "MULTIPLY"
+                mx.inputs[0].default_value = 1.0
+                nt.links.new(out, mx.inputs[1])
+                mx.inputs[2].default_value = tuple(gain[:3]) + (1.0,)
+                out = mx.outputs[0]
+            nt.links.new(out, co.inputs[0])
+        scene.render.use_compositing = True
+        return gl
+    except Exception as e:  # noqa: BLE001
+        print(f"[lib] glare skipped: {e}")
+        return None
+
+
+def set_denoise(scene):
+    """OpenImageDenoise with albedo/normal guides, accurate prefilter, high quality (only attributes that exist)."""
+    c = scene.cycles
+    c.use_denoising = True
+    for attr, val in (("denoiser", "OPENIMAGEDENOISE"), ("denoising_input_passes", "RGB_ALBEDO_NORMAL"),
+                      ("denoising_prefilter", "ACCURATE"), ("denoising_quality", "HIGH")):
+        if hasattr(c, attr):
+            try:
+                setattr(c, attr, val)
+            except TypeError:
+                pass
+
+
+def fcurves(id_data):
+    """F-curves of id_data's action, for both 4.4+ layered actions (Action.fcurves is gone in 5.x) and the old API."""
+    ad = getattr(id_data, "animation_data", None)
+    if not ad or not ad.action:
+        return []
+    act = ad.action
+    if hasattr(act, "fcurves"):
+        return list(act.fcurves)
+    from bpy_extras import anim_utils
+    cb = anim_utils.action_get_channelbag_for_slot(act, ad.action_slot)
+    return list(cb.fcurves) if cb else []
