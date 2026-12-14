@@ -47,10 +47,10 @@ upscale ≈ 5 min 20 s. Never render 3840x1080 directly — ~4x the render time;
 
 ## Shared GPU lock
 
-Every Blender run takes `/tmp/blender_concept.lock` (`mkdir` acquire, `rmdir` release); `loop.sh` handles it. Several
-agents may render at once — never kill another's Blender. A stale lock after a crash may be removed only when no
-`Blender -b` process is running. After a crash use `--resume` (it also drops 0-byte placeholder frames, which Blender
-would otherwise skip because scenes set `use_overwrite=False`).
+`tools/loop.sh` manages its own render queue using `/tmp/blender_concept.lock`. Let the script wait for
+the current job and recover locks with a recorded, inactive PID. Never remove a lock manually or stop another
+job. If the script reports a lock with no PID, report the blocked queue to the user. After a crash, use
+`--resume` to render missing frames and replace empty placeholders.
 
 ## Banner rules for scenes
 

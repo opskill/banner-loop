@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>banner-loop | Blender hero video skill for Claude Code</title>
+  <meta name="description" content="Try your headline on 10 looping website backgrounds. Download 32:9 MP4s or render custom Blender scenes with a Claude Code skill that checks seams and brightness.">
+  <link rel="canonical" href="https://opskill.github.io/banner-loop/">
+  <link rel="alternate" hreflang="en" href="https://opskill.github.io/banner-loop/">
+  <link rel="alternate" hreflang="ko" href="https://opskill.github.io/banner-loop/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://opskill.github.io/banner-loop/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://opskill.github.io/banner-loop/">
+  <meta property="og:title" content="banner-loop | Blender hero video skill for Claude Code">
+  <meta property="og:description" content="Try your headline on 10 looping website backgrounds. Download 32:9 MP4s or render custom Blender scenes with a Claude Code skill that checks seams and brightness.">
+  <meta property="og:image" content="https://opskill.github.io/banner-loop/examples/03_cdn_planet.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="guide.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "banner-loop",
+  "url": "https://opskill.github.io/banner-loop/",
+  "codeRepository": "https://github.com/opskill/banner-loop",
+  "description": "Try your headline on 10 looping website backgrounds. Download 32:9 MP4s or render custom Blender scenes with a Claude Code skill that checks seams and brightness.",
+  "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE",
+  "programmingLanguage": [
+    "Python",
+    "JavaScript",
+    "Bash"
+  ],
+  "inLanguage": "en",
+  "author": {
+    "@type": "Organization",
+    "name": "opskill",
+    "url": "https://github.com/opskill"
+  },
+  "image": "https://opskill.github.io/banner-loop/examples/10_cable_trays.jpg"
+}</script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="logo.svg" alt="opskill">banner-loop</a>
+  <nav>
+    <a href="#install">Install skill</a>
+    <a href="https://github.com/opskill/banner-loop">GitHub ↗</a>
+    <a href="ko/" lang="ko">한국어</a>
+  </nav>
+</header>
+<main>
+  <div class="title">
+    <div>
+      <div class="kicker">Blender × Claude Code</div>
+      <h1>Website hero loops</h1>
+    </div>
+    <p>Try your headline on 10 looping 3D backgrounds. Download the MP4 or use the Claude Code skill to change the Blender scene.</p>
+  </div>
+  <figure>
+    <div class="stage">
+      <video muted playsinline loop preload="none" poster="examples/03_cdn_planet.jpg" aria-hidden="true"></video>
+      <figcaption>03 / CDN planet</figcaption>
+      <div id="headline">Closer to every user</div>
+      <button id="play" data-pause="Pause" data-play="Play" aria-label="Play">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1L16 8 4 15Z"/></svg>
+      </button>
+    </div>
+    <div class="bar">
+      <label>Headline <input id="copy" type="text" value="Closer to every user" maxlength="40" autocomplete="off"></label>
+      <label><input id="zone" type="checkbox">Centre 30%</label>
+      <div class="actions">MP4
+        <a href="https://github.com/opskill/banner-loop/releases/download/v0.2.0/03_cdn_planet_1920x540.mp4" data-size="1920x540">1920×540 ↓</a>
+        <a href="https://github.com/opskill/banner-loop/releases/download/v0.2.0/03_cdn_planet_3840x1080.mp4" data-size="3840x1080">3840×1080 ↓</a>
+      </div>
+    </div>
+  </figure>
+  <p id="fallback" hidden>Preview unavailable. Try the MP4 links above.</p>
+  <div class="strip">
+    <button data-key="03_cdn_planet" aria-pressed="true"><img src="examples/03_cdn_planet.jpg" alt="">CDN planet</button>
+    <button data-key="06_gpu_macro" aria-pressed="false"><img src="examples/06_gpu_macro.jpg" alt="">GPU macro</button>
+    <button data-key="05_cloud_blocks" aria-pressed="false"><img src="examples/05_cloud_blocks.jpg" alt="">Cloud blocks</button>
+    <button data-key="01_ix_hub" aria-pressed="false"><img src="examples/01_ix_hub.jpg" alt="">IX hub</button>
+    <button data-key="02_fiber_macro" aria-pressed="false"><img src="examples/02_fiber_macro.jpg" alt="">Fiber patch panel</button>
+    <button data-key="09_rack_closeup" aria-pressed="false"><img src="examples/09_rack_closeup.jpg" alt="">Rack close-up</button>
+    <button data-key="10_cable_trays" aria-pressed="false"><img src="examples/10_cable_trays.jpg" alt="">Cable trays</button>
+    <button data-key="04_city_dataflow" aria-pressed="false"><img src="examples/04_city_dataflow.jpg" alt="">City data flow</button>
+    <button data-key="07_security_lattice" aria-pressed="false"><img src="examples/07_security_lattice.jpg" alt="">Security lattice</button>
+    <button data-key="08_domain_grid" aria-pressed="false"><img src="examples/08_domain_grid.jpg" alt="">Domain grid</button>
+  </div>
+  <section id="install">
+    <div><div class="kicker">01 / Claude Code</div><h2>Render your own</h2></div>
+    <div>
+      <p>Install the plugin to get the skill, 10 editable scenes and the rendering tools together. The downloads above work without Blender.</p>
+      <pre><code>claude plugin marketplace add opskill/banner-loop
+claude plugin install banner-loop@banner-loop</code></pre>
+      <p>Try asking “Render a still of the CDN planet with dimmer arcs. Show me the preview before rendering the five-second loop.”</p>
+      <p class="small">Rendering uses Bash, Blender 5.x, Node.js 20+, FFmpeg and Python with NumPy and Pillow. The optional 3840×1080 upscale needs Apple silicon and macOS 26+.</p>
+      <p><a href="https://github.com/opskill/banner-loop#requirements">Setup guide</a> · <a href="https://skills.sh/opskill/banner-loop/banner-loop">Skill on skills.sh</a> · <a href="https://banner-loop-demo.vercel.app/">Compare resolutions</a></p>
+    </div>
+  </section>
+  <section id="quality">
+    <div><div class="kicker">02 / 150 frames · 30 fps</div><h2>Where the loop joins</h2></div>
+    <div>
+      <p>Does the last frame jump when the clip starts again? Compare the change at the seam with an ordinary frame change. For white headlines, check the brightest parts of the centre too.</p>
+      <table>
+        <thead><tr><th>Scene</th><th>Usual</th><th>Seam</th><th>Centre</th><th>Check</th></tr></thead>
+        <tbody>
+        <tr><td>CDN planet</td><td>0.86</td><td>1.46</td><td>96</td><td>Pass</td></tr>
+        <tr><td>GPU macro</td><td>3.14</td><td>3.20</td><td>9</td><td>Pass</td></tr>
+        <tr><td>Cloud blocks</td><td>1.56</td><td>2.17</td><td>36</td><td>Pass</td></tr>
+        <tr><td>IX hub</td><td>0.54</td><td>1.16</td><td>59</td><td>Pass</td></tr>
+        <tr><td>Fiber patch panel</td><td>5.07</td><td>5.43</td><td>75</td><td>Pass</td></tr>
+        <tr><td>Rack close-up</td><td>1.28</td><td>1.63</td><td>75</td><td>Pass</td></tr>
+        <tr><td>Cable trays</td><td>2.84</td><td>3.50</td><td>185</td><td>Review</td></tr>
+        <tr><td>City data flow</td><td>0.46</td><td>1.22</td><td>242</td><td>Review</td></tr>
+        <tr><td>Security lattice</td><td>0.70</td><td>1.42</td><td>193</td><td>Review</td></tr>
+        <tr><td>Domain grid</td><td>2.24</td><td>2.52</td><td>174</td><td>Review</td></tr>
+        </tbody>
+      </table>
+      <p class="small">Decoded 1920×540 MP4s from v0.2.0. Values use a 0–255 luma scale. Review means the seam exceeds 1.5 times the average change plus 0.5, frame brightness varies by more than ±10% from the mean, or the peak 99.9th percentile in the centre 30% exceeds 160. Check actual text contrast after cropping on mobile.</p>
+      <p><a href="https://github.com/opskill/banner-loop/blob/main/docs/measurements.md">Both resolutions and test procedure</a></p>
+    </div>
+  </section>
+</main>
+<footer><span>opskill / MIT code</span><a href="https://github.com/opskill/banner-loop/releases/tag/v0.2.0">All 20 MP4 files ↗</a></footer>
+</body>
+</html>

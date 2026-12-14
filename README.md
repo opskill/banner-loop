@@ -1,16 +1,18 @@
 <p align="center"><img src=".github/opskill-logo.svg" width="96" alt="opskill"></p>
 
-# banner-loop
+# banner-loop · Blender hero videos for Claude Code
 
 **English** · [한국어](README.ko.md)
 
-Seamless **32:9 hero-banner loop videos made entirely from code**: Blender scene scripts → Cycles at 1920×540 →
-Apple's on-device AI super-resolution (4×) → 3840×1080 MP4, with loop QC numbers for every render.
+Try your headline over **10 looping website backgrounds** made in Blender. Download a five-second 32:9 MP4
+or use the **Claude Code skill** to change the lighting, motion and geometry of the scene.
+The text stays in your HTML so you can edit it without rendering again.
 
-Built for website hero banners: 5-second loops that never show a seam, keep the centre dark and calm for an HTML
-headline, move gently, and contain no text or logos.
+**[Preview with your own headline](https://opskill.github.io/banner-loop/)** · [Download MP4s](https://github.com/opskill/banner-loop/releases/tag/v0.2.0) · [Install the plugin](#install-as-a-claude-code-plugin) · [Compare resolutions](https://banner-loop-demo.vercel.app)
 
-**[▶ Live demo](https://banner-loop-demo.vercel.app)** · [download the MP4s](https://github.com/opskill/banner-loop/releases/tag/v0.2.0)
+Start with [CDN planet, 422 KB](https://github.com/opskill/banner-loop/releases/download/v0.2.0/03_cdn_planet_1920x540.mp4).
+The pipeline measures the loop seam, changes in frame brightness and highlights behind your headline.
+Six scenes passed all three checks at both resolutions in the [published MP4 tests](docs/measurements.md).
 
 ![Cable trays loop](docs/examples/10_cable_trays.gif)
 
@@ -113,6 +115,13 @@ or inside a session: `/plugin marketplace add opskill/banner-loop` then `/plugin
 Then ask in plain words ("render the cable trays loop in 4K", "make the CDN arcs calmer and re-render") or call
 `/banner-loop:banner-loop`. From a plugin install, outputs go to `./out` of the project you are in
 (`BANNER_LOOP_OUT`), not into the plugin cache.
+
+For just the instructions, install from [skills.sh](https://skills.sh/opskill/banner-loop/banner-loop).
+This command copies the skill only. Clone this repository separately and tell the agent its path for access to the scenes and tools.
+
+```bash
+npx skills add opskill/banner-loop --skill banner-loop -a claude-code --copy
+```
 
 Other ways to get the skill:
 - **Clone and open** the repo in Claude Code — the skill is picked up from `.claude/skills/` automatically.

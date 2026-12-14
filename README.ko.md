@@ -1,16 +1,17 @@
 <p align="center"><img src=".github/opskill-logo.svg" width="96" alt="opskill"></p>
 
-# banner-loop
+# banner-loop · 웹사이트 배경 영상을 만드는 Claude Code 스킬
 
 [English](README.md) · **한국어**
 
-**코드만으로 만드는 32:9 히어로 배너용 무한 루프 영상.** Blender 씬 스크립트 → Cycles 1920×540 렌더 →
-Apple 기기 내장 AI 초해상도(4배) → 3840×1080 MP4. 렌더할 때마다 루프 품질을 수치로 점검합니다.
+홈페이지 첫 화면에 넣을 **5초짜리 32:9 배경 영상**을 고르고, 실제 제목을 올려 보세요.
+데이터센터, GPU, 광섬유 등 10가지 Blender 장면을 MP4로 내려받거나 Claude Code 플러그인으로 직접 수정할 수 있습니다.
 
-웹사이트 히어로 배너용으로 만들었습니다. 5초 루프의 이음새가 보이지 않고, HTML 헤드라인이 올라갈 가운데는 어둡고
-차분하게 비워 두며, 움직임은 잔잔하고, 영상 안에 글자나 로고가 없습니다.
+**[내 문구로 미리보기](https://opskill.github.io/banner-loop/ko/)** · [MP4 20개](https://github.com/opskill/banner-loop/releases/tag/v0.2.0) · [플러그인 설치](#claude-code-플러그인으로-설치) · [해상도 비교](https://banner-loop-demo.vercel.app)
 
-**[▶ 데모](https://banner-loop-demo.vercel.app)** · [MP4 내려받기](https://github.com/opskill/banner-loop/releases/tag/v0.2.0)
+가벼운 영상은 [CDN 행성 422 KB](https://github.com/opskill/banner-loop/releases/download/v0.2.0/03_cdn_planet_1920x540.mp4)부터 써 보세요.
+반복 지점의 변화량, 화면 밝기 변동, 제목을 놓을 중앙 30%의 밝기를 검사합니다.
+공개 영상 10종 중 6종이 두 해상도 모두에서 세 가지 기준을 통과했습니다. [장면별 검사 결과](docs/measurements.md)
 
 ![케이블 트레이 루프](docs/examples/10_cable_trays.gif)
 
@@ -113,6 +114,13 @@ claude plugin install banner-loop@banner-loop
 이후 말로 시키거나 ("케이블 트레이 루프 4K로 렌더해줘", "CDN 아크를 더 차분하게 해서 다시 렌더해줘")
 `/banner-loop:banner-loop`으로 부릅니다. 플러그인으로 설치한 경우 결과는 플러그인 캐시가 아니라 지금 작업 중인
 프로젝트의 `./out`에 저장됩니다(`BANNER_LOOP_OUT`).
+
+[skills.sh](https://skills.sh/opskill/banner-loop/banner-loop)에서 스킬 지침만 설치할 수도 있습니다.
+아래 명령은 장면이나 렌더 도구를 포함하지 않습니다. 이 경우 저장소를 별도로 클론하고 에이전트에 경로를 알려 주세요.
+
+```bash
+npx skills add opskill/banner-loop --skill banner-loop -a claude-code --copy
+```
 
 다른 방법:
 - **클론해서 열기**: 저장소를 Claude Code로 열면 `.claude/skills/`의 스킬이 자동으로 잡힙니다.

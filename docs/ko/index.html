@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>banner-loop | Claude Code로 만드는 웹사이트 배경 영상과 블렌더 루프</title>
+  <meta name="description" content="10가지 웹사이트 배경 영상 위에 내 문구를 올려 보고 32:9 MP4를 내려받으세요. Claude Code 스킬로 Blender 장면을 바꾸고 반복 구간과 제목 영역의 밝기를 검사할 수 있습니다.">
+  <link rel="canonical" href="https://opskill.github.io/banner-loop/ko/">
+  <link rel="alternate" hreflang="en" href="https://opskill.github.io/banner-loop/">
+  <link rel="alternate" hreflang="ko" href="https://opskill.github.io/banner-loop/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://opskill.github.io/banner-loop/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://opskill.github.io/banner-loop/ko/">
+  <meta property="og:title" content="banner-loop | Claude Code로 만드는 웹사이트 배경 영상과 블렌더 루프">
+  <meta property="og:description" content="10가지 웹사이트 배경 영상 위에 내 문구를 올려 보고 32:9 MP4를 내려받으세요. Claude Code 스킬로 Blender 장면을 바꾸고 반복 구간과 제목 영역의 밝기를 검사할 수 있습니다.">
+  <meta property="og:image" content="https://opskill.github.io/banner-loop/examples/03_cdn_planet.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../logo.svg">
+  <link rel="stylesheet" href="../guide.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "banner-loop",
+  "url": "https://opskill.github.io/banner-loop/ko/",
+  "codeRepository": "https://github.com/opskill/banner-loop",
+  "description": "10가지 웹사이트 배경 영상 위에 내 문구를 올려 보고 32:9 MP4를 내려받으세요. Claude Code 스킬로 Blender 장면을 바꾸고 반복 구간과 제목 영역의 밝기를 검사할 수 있습니다.",
+  "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE",
+  "programmingLanguage": [
+    "Python",
+    "JavaScript",
+    "Bash"
+  ],
+  "inLanguage": "ko",
+  "author": {
+    "@type": "Organization",
+    "name": "opskill",
+    "url": "https://github.com/opskill"
+  },
+  "image": "https://opskill.github.io/banner-loop/examples/10_cable_trays.jpg"
+}</script>
+  <script defer src="../guide.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="../logo.svg" alt="opskill">banner-loop</a>
+  <nav>
+    <a href="#install">스킬 설치</a>
+    <a href="https://github.com/opskill/banner-loop">GitHub ↗</a>
+    <a href="../" lang="en">English</a>
+  </nav>
+</header>
+<main>
+  <div class="title">
+    <div>
+      <div class="kicker">Blender × Claude Code</div>
+      <h1>웹사이트 배경 영상</h1>
+    </div>
+    <p>3D 배경 영상 10종에 내 문구를 올려 보세요. MP4를 바로 받거나 Claude Code 스킬로 Blender 장면을 바꿀 수 있습니다.</p>
+  </div>
+  <figure>
+    <div class="stage">
+      <video muted playsinline loop preload="none" poster="../examples/03_cdn_planet.jpg" aria-hidden="true"></video>
+      <figcaption>03 / CDN 행성</figcaption>
+      <div id="headline">어디서나 더 가깝게</div>
+      <button id="play" data-pause="일시 정지" data-play="재생" aria-label="재생">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1L16 8 4 15Z"/></svg>
+      </button>
+    </div>
+    <div class="bar">
+      <label>제목 <input id="copy" type="text" value="어디서나 더 가깝게" maxlength="40" autocomplete="off"></label>
+      <label><input id="zone" type="checkbox">중앙 30%</label>
+      <div class="actions">MP4
+        <a href="https://github.com/opskill/banner-loop/releases/download/v0.2.0/03_cdn_planet_1920x540.mp4" data-size="1920x540">1920×540 ↓</a>
+        <a href="https://github.com/opskill/banner-loop/releases/download/v0.2.0/03_cdn_planet_3840x1080.mp4" data-size="3840x1080">3840×1080 ↓</a>
+      </div>
+    </div>
+  </figure>
+  <p id="fallback" hidden>미리보기를 재생할 수 없습니다. 위 MP4 링크를 이용하세요.</p>
+  <div class="strip">
+    <button data-key="03_cdn_planet" aria-pressed="true"><img src="../examples/03_cdn_planet.jpg" alt="">CDN 행성</button>
+    <button data-key="06_gpu_macro" aria-pressed="false"><img src="../examples/06_gpu_macro.jpg" alt="">GPU 매크로</button>
+    <button data-key="05_cloud_blocks" aria-pressed="false"><img src="../examples/05_cloud_blocks.jpg" alt="">클라우드 블록</button>
+    <button data-key="01_ix_hub" aria-pressed="false"><img src="../examples/01_ix_hub.jpg" alt="">IX 허브</button>
+    <button data-key="02_fiber_macro" aria-pressed="false"><img src="../examples/02_fiber_macro.jpg" alt="">광 패치 패널</button>
+    <button data-key="09_rack_closeup" aria-pressed="false"><img src="../examples/09_rack_closeup.jpg" alt="">랙 클로즈업</button>
+    <button data-key="10_cable_trays" aria-pressed="false"><img src="../examples/10_cable_trays.jpg" alt="">케이블 트레이</button>
+    <button data-key="04_city_dataflow" aria-pressed="false"><img src="../examples/04_city_dataflow.jpg" alt="">도시 데이터 흐름</button>
+    <button data-key="07_security_lattice" aria-pressed="false"><img src="../examples/07_security_lattice.jpg" alt="">보안 격자</button>
+    <button data-key="08_domain_grid" aria-pressed="false"><img src="../examples/08_domain_grid.jpg" alt="">도메인 그리드</button>
+  </div>
+  <section id="install">
+    <div><div class="kicker">01 / Claude Code</div><h2>내 장면 만들기</h2></div>
+    <div>
+      <p>플러그인을 설치하면 스킬과 수정 가능한 장면 10종, 렌더 도구가 함께 제공됩니다. 위의 MP4는 설치 없이 쓸 수 있습니다.</p>
+      <pre><code>claude plugin marketplace add opskill/banner-loop
+claude plugin install banner-loop@banner-loop</code></pre>
+      <p>“CDN 행성의 궤적을 조금 어둡게 해서 한 프레임만 보여줘. 5초 루프는 내가 확인한 뒤에 렌더해 줘.”라고 요청해 보세요.</p>
+      <p class="small">렌더에는 Bash, Blender 5.x, Node.js 20+, FFmpeg, Python과 NumPy, Pillow가 필요합니다. 3840×1080 업스케일은 Apple 실리콘과 macOS 26 이상에서 지원합니다.</p>
+      <p><a href="https://github.com/opskill/banner-loop/blob/main/README.ko.md">설치 안내</a> · <a href="https://skills.sh/opskill/banner-loop/banner-loop">skills.sh에서 보기</a> · <a href="https://banner-loop-demo.vercel.app/">해상도 비교</a></p>
+    </div>
+  </section>
+  <section id="quality">
+    <div><div class="kicker">02 / 150 frames · 30 fps</div><h2>반복 구간과 밝기 검사</h2></div>
+    <div>
+      <p>마지막 프레임에서 처음으로 돌아갈 때 화면이 튀는지 보려면 평소 프레임 간 차이와 반복 지점의 차이를 비교하세요. 흰색 제목을 올릴 때는 중앙의 밝은 부분도 확인하세요.</p>
+      <table>
+        <thead><tr><th>장면</th><th>평균 차이</th><th>반복 차이</th><th>중앙 밝기</th><th>검사</th></tr></thead>
+        <tbody>
+        <tr><td>CDN 행성</td><td>0.86</td><td>1.46</td><td>96</td><td>통과</td></tr>
+        <tr><td>GPU 매크로</td><td>3.14</td><td>3.20</td><td>9</td><td>통과</td></tr>
+        <tr><td>클라우드 블록</td><td>1.56</td><td>2.17</td><td>36</td><td>통과</td></tr>
+        <tr><td>IX 허브</td><td>0.54</td><td>1.16</td><td>59</td><td>통과</td></tr>
+        <tr><td>광 패치 패널</td><td>5.07</td><td>5.43</td><td>75</td><td>통과</td></tr>
+        <tr><td>랙 클로즈업</td><td>1.28</td><td>1.63</td><td>75</td><td>통과</td></tr>
+        <tr><td>케이블 트레이</td><td>2.84</td><td>3.50</td><td>185</td><td>확인 필요</td></tr>
+        <tr><td>도시 데이터 흐름</td><td>0.46</td><td>1.22</td><td>242</td><td>확인 필요</td></tr>
+        <tr><td>보안 격자</td><td>0.70</td><td>1.42</td><td>193</td><td>확인 필요</td></tr>
+        <tr><td>도메인 그리드</td><td>2.24</td><td>2.52</td><td>174</td><td>확인 필요</td></tr>
+        </tbody>
+      </table>
+      <p class="small">v0.2.0의 1920×540 MP4를 디코딩해 밝기를 0~255로 측정했습니다. 반복 차이가 평균 차이의 1.5배에 0.5를 더한 값보다 크거나 프레임 밝기가 평균에서 ±10%를 벗어나거나 중앙 30% 영역의 99.9백분위 밝기가 160을 넘으면 확인이 필요합니다. 모바일에서는 화면이 잘리므로 실제 글자 대비도 확인하세요.</p>
+      <p><a href="https://github.com/opskill/banner-loop/blob/main/docs/measurements.md">두 해상도 전체 결과와 검사 방법</a></p>
+    </div>
+  </section>
+</main>
+<footer><span>opskill / MIT 코드</span><a href="https://github.com/opskill/banner-loop/releases/tag/v0.2.0">MP4 파일 20개 전체 ↗</a></footer>
+</body>
+</html>
