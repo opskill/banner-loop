@@ -39,6 +39,14 @@ input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px;margin:0}
 .strip [aria-pressed=true]{font-weight:bold;color:var(--accent)}
 section{border-top:1px solid var(--line);padding:36px 0;display:grid;grid-template-columns:34% minmax(0,1fr);gap:4%}
 h2{font-size:clamp(28px,3vw,44px);line-height:1.1;letter-spacing:-.045em}
+#install h3{margin:0 0 7px;font-size:21px;letter-spacing:-.025em}
+#install h3:not(:first-child){margin-top:24px}
+#install pre{margin:10px 0}
+#copy-prompt{margin:14px 12px 8px 0;padding:10px 16px;color:white;background:var(--accent);border-radius:4px;font-weight:bold;font-size:14px}
+#copy-prompt:hover{background:#0d3496}
+#install summary{cursor:pointer;color:var(--accent);font-size:14px}
+#chat-prompt{display:block;width:100%;height:13em;padding:12px;margin:8px 0;font:inherit;color:var(--ink);border:1px solid var(--line);resize:vertical}
+#install .small{margin-top:14px}
 p+p,pre+p{margin-top:12px}
 section a{color:var(--accent)}
 pre{position:relative;padding:20px;background:#141a1c;color:#ebf7f6;border-radius:5px;white-space:pre-wrap;word-break:break-all;line-height:1.65}

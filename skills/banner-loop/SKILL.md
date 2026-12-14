@@ -10,18 +10,22 @@ down to 3840x1080 → `_sr.mp4` → QC numbers + contact sheet.
 
 Ask the user only for what changes the result (which scene, what to fix, ship or not). Everything else has defaults.
 
-## Where things are
+## Find the render tools
 
-`R` = the repo root: `${CLAUDE_PLUGIN_ROOT}` when installed as a plugin (if that text is shown literally, you are in
-a clone — use the clone's root, the folder with `tools/loop.sh`). Scenes `R/scenes/`, tools `R/tools/`.
-When running from a plugin install, write outputs into the user's current project, not the plugin cache:
-`BANNER_LOOP_OUT="$PWD/out" R/tools/loop.sh ...`. First run there: `node R/bin/fetch-assets.mjs` (two CC0 textures; they land in the plugin cache, so re-run after a plugin update).
-For custom scenes, clone the repo and work in the clone.
+- **OpenAI Codex**: from this file at `skills/banner-loop/SKILL.md`, go up two directories from its
+  containing folder to the plugin root. **Claude Code**: use `${CLAUDE_PLUGIN_ROOT}` when available.
+- Verify the root contains `tools/loop.sh` and `scenes/`. If only the instructions were installed, locate
+  a working copy of https://github.com/opskill/banner-loop or ask where to put one.
+- Set the Bash variable `R` to that absolute root. Run from the user's project and keep output in its
+  `out/` directory. To edit a scene, work in a writable project clone and set `R` to that clone.
+  For cable trays or rack close-up, fetch the CC0 textures in that clone with `node "$R/bin/fetch-assets.mjs"`.
+- When local execution is unavailable, give the user a render command or HTML using a released MP4.
+  Report a render as complete only after checking the output. For a preview request, stop after the still.
 
 ## Options (one command)
 
 ```bash
-R/tools/loop.sh --scene concept_cable_trays --key 10_cable_trays
+BANNER_LOOP_OUT="$PWD/out" bash "$R/tools/loop.sh" --scene concept_cdn_planet --key 03_cdn_planet
 ```
 
 | option | default | when |
@@ -87,5 +91,5 @@ Not legal advice: have the publisher's legal team confirm before public use.
 
 ## Done means
 
-150 frames, seam ≈ adjacent diff, centre calm, no pumping (numbers reported), both mp4s exist, sheet viewed. In a clone,
-scene changes committed; from a plugin install, scenes are read-only — copy one into a clone to change it.
+For a still, show the requested PNG. For a standard loop, verify 150 frames, review the sheet, report seam,
+centre brightness and pumping metrics, and check the requested MP4 files. The upscale is optional.

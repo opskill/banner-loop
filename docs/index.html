@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>banner-loop | Blender hero video skill for Claude Code</title>
-  <meta name="description" content="Try your headline on 10 looping website backgrounds. Download 32:9 MP4s or render custom Blender scenes with a Claude Code skill that checks seams and brightness.">
+  <title>banner-loop | Blender hero videos for OpenAI Codex and Claude Code</title>
+  <meta name="description" content="Try 10 Blender hero loops, download 32:9 MP4s and get a ChatGPT prompt for your website. Render new backgrounds with OpenAI Codex or Claude Code.">
   <link rel="canonical" href="https://opskill.github.io/banner-loop/">
   <link rel="alternate" hreflang="en" href="https://opskill.github.io/banner-loop/">
   <link rel="alternate" hreflang="ko" href="https://opskill.github.io/banner-loop/ko/">
   <link rel="alternate" hreflang="x-default" href="https://opskill.github.io/banner-loop/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://opskill.github.io/banner-loop/">
-  <meta property="og:title" content="banner-loop | Blender hero video skill for Claude Code">
-  <meta property="og:description" content="Try your headline on 10 looping website backgrounds. Download 32:9 MP4s or render custom Blender scenes with a Claude Code skill that checks seams and brightness.">
+  <meta property="og:title" content="banner-loop | Blender hero videos for OpenAI Codex and Claude Code">
+  <meta property="og:description" content="Try 10 Blender hero loops, download 32:9 MP4s and get a ChatGPT prompt for your website. Render new backgrounds with OpenAI Codex or Claude Code.">
   <meta property="og:image" content="https://opskill.github.io/banner-loop/examples/03_cdn_planet.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo.svg">
@@ -23,7 +23,7 @@
   "name": "banner-loop",
   "url": "https://opskill.github.io/banner-loop/",
   "codeRepository": "https://github.com/opskill/banner-loop",
-  "description": "Try your headline on 10 looping website backgrounds. Download 32:9 MP4s or render custom Blender scenes with a Claude Code skill that checks seams and brightness.",
+  "description": "Try 10 Blender hero loops, download 32:9 MP4s and get a ChatGPT prompt for your website. Render new backgrounds with OpenAI Codex or Claude Code.",
   "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE",
   "programmingLanguage": [
     "Python",
@@ -52,10 +52,10 @@
 <main>
   <div class="title">
     <div>
-      <div class="kicker">Blender × Claude Code</div>
+      <div class="kicker">Blender × OpenAI Codex · Claude Code</div>
       <h1>Website hero loops</h1>
     </div>
-    <p>Try your headline on 10 looping 3D backgrounds. Download the MP4 or use the Claude Code skill to change the Blender scene.</p>
+    <p>Try your headline on 10 looping backgrounds. Use ChatGPT to add one to your site, or render a custom scene with Codex or Claude Code.</p>
   </div>
   <figure>
     <div class="stage">
@@ -89,12 +89,26 @@
     <button data-key="08_domain_grid" aria-pressed="false"><img src="examples/08_domain_grid.jpg" alt="">Domain grid</button>
   </div>
   <section id="install">
-    <div><div class="kicker">01 / Claude Code</div><h2>Render your own</h2></div>
+    <div><div class="kicker">01 / Get started</div><h2>Use this loop</h2></div>
     <div>
-      <p>Install the plugin to get the skill, 10 editable scenes and the rendering tools together. The downloads above work without Blender.</p>
+      <h3 id="chatgpt">ChatGPT</h3>
+      <p>Download the 1920×540 MP4 above. Paste this prompt into ChatGPT to get HTML, CSS and JavaScript for the selected scene and headline. No Blender installation is needed.</p>
+      <button id="copy-prompt" type="button">Copy ChatGPT prompt</button>
+      <span id="copy-feedback" class="small" role="status"></span>
+      <details>
+        <summary>Preview prompt</summary>
+        <textarea id="chat-prompt" readonly aria-label="ChatGPT prompt"></textarea>
+      </details>
+      <h3 id="codex">OpenAI Codex</h3>
+      <p>Run these commands in a terminal with Codex CLI installed. The plugin includes the skill, 10 Blender scenes and the render tools.</p>
+      <pre><code>codex plugin marketplace add opskill/banner-loop
+codex plugin add banner-loop@opskill</code></pre>
+      <p>In a new Codex session, try “Use banner-loop to render one still of the CDN planet. Wait for my approval before rendering the five-second loop.”</p>
+      <h3 id="claude">Claude Code</h3>
+      <p>For Claude Code, install the same skill, scenes and tools with these commands.</p>
       <pre><code>claude plugin marketplace add opskill/banner-loop
 claude plugin install banner-loop@banner-loop</code></pre>
-      <p>Try asking “Render a still of the CDN planet with dimmer arcs. Show me the preview before rendering the five-second loop.”</p>
+      <p>Try asking “Show me the CDN planet with dimmer arcs. Render a single frame first.”</p>
       <p class="small">Rendering uses Bash, Blender 5.x, Node.js 20+, FFmpeg and Python with NumPy and Pillow. The optional 3840×1080 upscale needs Apple silicon and macOS 26+.</p>
       <p><a href="https://github.com/opskill/banner-loop#requirements">Setup guide</a> · <a href="https://skills.sh/opskill/banner-loop/banner-loop">Skill on skills.sh</a> · <a href="https://banner-loop-demo.vercel.app/">Compare resolutions</a></p>
     </div>

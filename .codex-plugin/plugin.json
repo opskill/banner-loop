@@ -1,0 +1,18 @@
+{
+  "name": "banner-loop",
+  "version": "0.4.0",
+  "description": "Render 32:9 website backgrounds from 10 Blender scenes and check the loop seam, brightness drift and headline area.",
+  "author": { "name": "opskill" },
+  "license": "MIT",
+  "homepage": "https://opskill.github.io/banner-loop/",
+  "repository": "https://github.com/opskill/banner-loop",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Banner Loop",
+    "shortDescription": "Create and check looping Blender backgrounds for websites",
+    "defaultPrompt": [
+      "Show me one still of the CDN planet before rendering a loop.",
+      "GPU 매크로 배경을 한 프레임만 렌더해 줘."
+    ]
+  }
+}

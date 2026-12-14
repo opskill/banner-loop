@@ -176,6 +176,10 @@
   </div>
 
   <h2 id="install" data-i18n="useTitle">Use it</h2>
+  <p class="lede"><a id="chatGuide" href="https://opskill.github.io/banner-loop/#chatgpt" data-i18n="chatGuide">Choose a scene and copy a ChatGPT prompt for your website</a></p>
+  <p class="lede" data-i18n="useCodex">OpenAI Codex CLI — install the plugin and ask for a still of the CDN planet:</p>
+  <pre><code>codex plugin marketplace add opskill/banner-loop
+codex plugin add banner-loop@opskill</code></pre>
   <p class="lede" data-i18n="usePlugin">As a Claude Code plugin — then just ask “render the cable trays loop in 4K”:</p>
   <pre><code>claude plugin marketplace add opskill/banner-loop
 claude plugin install banner-loop@banner-loop</code></pre>
@@ -213,6 +217,7 @@ const T = {
     whyTitle:"Why render 1920 and upscale", s1b:"7–23 s / frame", s1:"Cycles at 1920×540 on an M2 Pro (17–57 min per loop)",
     s2b:"≈ 5 min 20 s", s2:"AI 4× upscale per loop, independent of scene complexity",
     s3b:"~3–3.5× faster", s3:"than rendering 3840×1080 directly (≈ 4× the pixels to path-trace)",
+    chatGuide:"Choose a scene and copy a ChatGPT prompt for your website", useCodex:"OpenAI Codex CLI — install the plugin and ask for a still of the CDN planet:",
     useTitle:"Use it", usePlugin:"As a Claude Code plugin — then just ask “render the cable trays loop in 4K”:",
     useClone:"Or from a clone (macOS 26+ for the 4K step, Blender 5.x, Node 20+, ffmpeg):", dl:"download the MP4s",
     meta:"5 s · 150 frames", switchTo:"한국어" },
@@ -223,6 +228,7 @@ const T = {
     whyTitle:"왜 1920으로 렌더하고 업스케일하나", s1b:"프레임당 7–23초", s1:"M2 Pro에서 Cycles 1920×540 (루프당 17–57분)",
     s2b:"약 5분 20초", s2:"루프당 AI 4배 업스케일. 씬 복잡도와 무관",
     s3b:"약 3~3.5배 빠름", s3:"3840×1080으로 바로 렌더하는 것보다 (경로추적할 픽셀이 약 4배)",
+    chatGuide:"장면을 선택하고 웹사이트용 ChatGPT 요청문 복사하기", useCodex:"OpenAI Codex CLI로 설치한 뒤 “CDN 행성을 한 프레임만 렌더해 줘”라고 요청해 보세요.",
     useTitle:"사용법", usePlugin:"Claude Code 플러그인으로 설치한 뒤 “케이블 트레이 루프 4K로 렌더해줘”처럼 말로 시키면 됩니다:",
     useClone:"또는 클론해서 직접 (4K 단계는 macOS 26+, Blender 5.x, Node 20+, ffmpeg):", dl:"MP4 내려받기",
     meta:"5초 · 150프레임", switchTo:"English" },
@@ -232,6 +238,7 @@ let lang = (() => { const q = new URLSearchParams(location.search).get("lang");
   try { const s = localStorage.getItem("lang"); if (s) return s; } catch (e) {}
   return (navigator.language || "").toLowerCase().startsWith("ko") ? "ko" : "en"; })();
 function applyLang() {
+  document.getElementById("chatGuide").href = "https://opskill.github.io/banner-loop/" + (lang === "ko" ? "ko/" : "") + "#chatgpt";
   const d = T[lang]; document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el => { const v = d[el.dataset.i18n]; if (v != null) el.textContent = v; });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = d[el.dataset.i18nHtml]; });

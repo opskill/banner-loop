@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>banner-loop | Claude Code로 만드는 웹사이트 배경 영상과 블렌더 루프</title>
-  <meta name="description" content="10가지 웹사이트 배경 영상 위에 내 문구를 올려 보고 32:9 MP4를 내려받으세요. Claude Code 스킬로 Blender 장면을 바꾸고 반복 구간과 제목 영역의 밝기를 검사할 수 있습니다.">
+  <title>banner-loop | OpenAI Codex와 Claude Code로 만드는 웹사이트 배경 영상</title>
+  <meta name="description" content="배경 영상 10종에 내 문구를 올리고 MP4와 ChatGPT용 요청문을 받아 보세요. OpenAI Codex 또는 Claude Code로 Blender 장면을 바꾸고 반복 구간과 밝기를 검사할 수 있습니다.">
   <link rel="canonical" href="https://opskill.github.io/banner-loop/ko/">
   <link rel="alternate" hreflang="en" href="https://opskill.github.io/banner-loop/">
   <link rel="alternate" hreflang="ko" href="https://opskill.github.io/banner-loop/ko/">
   <link rel="alternate" hreflang="x-default" href="https://opskill.github.io/banner-loop/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://opskill.github.io/banner-loop/ko/">
-  <meta property="og:title" content="banner-loop | Claude Code로 만드는 웹사이트 배경 영상과 블렌더 루프">
-  <meta property="og:description" content="10가지 웹사이트 배경 영상 위에 내 문구를 올려 보고 32:9 MP4를 내려받으세요. Claude Code 스킬로 Blender 장면을 바꾸고 반복 구간과 제목 영역의 밝기를 검사할 수 있습니다.">
+  <meta property="og:title" content="banner-loop | OpenAI Codex와 Claude Code로 만드는 웹사이트 배경 영상">
+  <meta property="og:description" content="배경 영상 10종에 내 문구를 올리고 MP4와 ChatGPT용 요청문을 받아 보세요. OpenAI Codex 또는 Claude Code로 Blender 장면을 바꾸고 반복 구간과 밝기를 검사할 수 있습니다.">
   <meta property="og:image" content="https://opskill.github.io/banner-loop/examples/03_cdn_planet.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../logo.svg">
@@ -23,7 +23,7 @@
   "name": "banner-loop",
   "url": "https://opskill.github.io/banner-loop/ko/",
   "codeRepository": "https://github.com/opskill/banner-loop",
-  "description": "10가지 웹사이트 배경 영상 위에 내 문구를 올려 보고 32:9 MP4를 내려받으세요. Claude Code 스킬로 Blender 장면을 바꾸고 반복 구간과 제목 영역의 밝기를 검사할 수 있습니다.",
+  "description": "배경 영상 10종에 내 문구를 올리고 MP4와 ChatGPT용 요청문을 받아 보세요. OpenAI Codex 또는 Claude Code로 Blender 장면을 바꾸고 반복 구간과 밝기를 검사할 수 있습니다.",
   "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE",
   "programmingLanguage": [
     "Python",
@@ -52,10 +52,10 @@
 <main>
   <div class="title">
     <div>
-      <div class="kicker">Blender × Claude Code</div>
+      <div class="kicker">Blender × OpenAI Codex · Claude Code</div>
       <h1>웹사이트 배경 영상</h1>
     </div>
-    <p>3D 배경 영상 10종에 내 문구를 올려 보세요. MP4를 바로 받거나 Claude Code 스킬로 Blender 장면을 바꿀 수 있습니다.</p>
+    <p>배경 영상 10종에 내 문구를 올려 보세요. ChatGPT로 웹페이지에 넣을 코드를 만들거나 Codex와 Claude Code로 새 장면을 렌더할 수 있습니다.</p>
   </div>
   <figure>
     <div class="stage">
@@ -89,12 +89,26 @@
     <button data-key="08_domain_grid" aria-pressed="false"><img src="../examples/08_domain_grid.jpg" alt="">도메인 그리드</button>
   </div>
   <section id="install">
-    <div><div class="kicker">01 / Claude Code</div><h2>내 장면 만들기</h2></div>
+    <div><div class="kicker">01 / 시작하기</div><h2>배경 영상 사용하기</h2></div>
     <div>
-      <p>플러그인을 설치하면 스킬과 수정 가능한 장면 10종, 렌더 도구가 함께 제공됩니다. 위의 MP4는 설치 없이 쓸 수 있습니다.</p>
+      <h3 id="chatgpt">ChatGPT</h3>
+      <p>위에서 1920×540 MP4를 내려받으세요. 선택한 장면과 제목이 담긴 요청문을 ChatGPT에 붙여넣으면 웹페이지에 쓸 HTML, CSS, JavaScript를 만들 수 있습니다. Blender 설치는 필요 없습니다.</p>
+      <button id="copy-prompt" type="button">ChatGPT 요청문 복사</button>
+      <span id="copy-feedback" class="small" role="status"></span>
+      <details>
+        <summary>요청문 미리보기</summary>
+        <textarea id="chat-prompt" readonly aria-label="ChatGPT 요청문"></textarea>
+      </details>
+      <h3 id="codex">OpenAI Codex</h3>
+      <p>Codex CLI가 설치된 터미널에서 아래 두 줄을 실행하세요. 플러그인에 스킬, Blender 장면 10종, 렌더 도구가 포함됩니다.</p>
+      <pre><code>codex plugin marketplace add opskill/banner-loop
+codex plugin add banner-loop@opskill</code></pre>
+      <p>새 Codex 세션에서 “banner-loop로 CDN 행성 한 프레임만 렌더해 줘. 5초 루프는 내가 확인한 뒤에 만들어 줘.”라고 요청하세요.</p>
+      <h3 id="claude">Claude Code</h3>
+      <p>Claude Code에서는 다음 명령으로 같은 스킬과 장면, 렌더 도구를 설치하세요.</p>
       <pre><code>claude plugin marketplace add opskill/banner-loop
 claude plugin install banner-loop@banner-loop</code></pre>
-      <p>“CDN 행성의 궤적을 조금 어둡게 해서 한 프레임만 보여줘. 5초 루프는 내가 확인한 뒤에 렌더해 줘.”라고 요청해 보세요.</p>
+      <p>“CDN 행성의 궤적을 조금 어둡게 해서 한 프레임만 먼저 보여줘.”라고 요청해 보세요.</p>
       <p class="small">렌더에는 Bash, Blender 5.x, Node.js 20+, FFmpeg, Python과 NumPy, Pillow가 필요합니다. 3840×1080 업스케일은 Apple 실리콘과 macOS 26 이상에서 지원합니다.</p>
       <p><a href="https://github.com/opskill/banner-loop/blob/main/README.ko.md">설치 안내</a> · <a href="https://skills.sh/opskill/banner-loop/banner-loop">skills.sh에서 보기</a> · <a href="https://banner-loop-demo.vercel.app/">해상도 비교</a></p>
     </div>

@@ -1,13 +1,13 @@
 <p align="center"><img src=".github/opskill-logo.svg" width="96" alt="opskill"></p>
 
-# banner-loop · 웹사이트 배경 영상을 만드는 Claude Code 스킬
+# banner-loop · OpenAI Codex와 Claude Code로 만드는 웹사이트 배경 영상
 
 [English](README.md) · **한국어**
 
 홈페이지 첫 화면에 넣을 **5초짜리 32:9 배경 영상**을 고르고, 실제 제목을 올려 보세요.
-데이터센터, GPU, 광섬유 등 10가지 Blender 장면을 MP4로 내려받거나 Claude Code 플러그인으로 직접 수정할 수 있습니다.
+10가지 장면을 MP4로 내려받아 ChatGPT로 웹페이지 코드를 만들거나 OpenAI Codex와 Claude Code로 Blender 장면을 직접 렌더할 수 있습니다.
 
-**[내 문구로 미리보기](https://opskill.github.io/banner-loop/ko/)** · [MP4 20개](https://github.com/opskill/banner-loop/releases/tag/v0.2.0) · [플러그인 설치](#claude-code-플러그인으로-설치) · [해상도 비교](https://banner-loop-demo.vercel.app)
+**[내 문구로 미리보기](https://opskill.github.io/banner-loop/ko/)** · [MP4 20개](https://github.com/opskill/banner-loop/releases/tag/v0.2.0) · [ChatGPT](#chatgpt) · [OpenAI Codex](#openai-codex) · [Claude Code](#claude-code-플러그인으로-설치) · [해상도 비교](https://banner-loop-demo.vercel.app)
 
 가벼운 영상은 [CDN 행성 422 KB](https://github.com/opskill/banner-loop/releases/download/v0.2.0/03_cdn_planet_1920x540.mp4)부터 써 보세요.
 반복 지점의 변화량, 화면 밝기 변동, 제목을 놓을 중앙 30%의 밝기를 검사합니다.
@@ -103,6 +103,30 @@ tools/loop.sh --scene concept_cable_trays --key 10_cable_trays  # 전체 루프 
 0.3.0에서 업데이트할 때는 기존 작업이 끝난 뒤 시작하세요. `BANNER_LOOP_LOCK`을 지정한다면 같은 GPU를 쓰는
 작업마다 신뢰할 수 있는 기존 폴더 안의 동일한 일반 파일 절대 경로를 사용하세요. 예전 디렉터리 형식은 지원하지 않습니다.
 잠금 오류가 발생하면 렌더를 중단합니다. 대기열 테스트는 `python3 -m unittest discover -s tests`로 실행합니다.
+
+## ChatGPT
+
+[미리보기](https://opskill.github.io/banner-loop/ko/)에서 장면을 선택하고 제목을 입력하세요.
+1920×540 MP4를 내려받고 **ChatGPT 요청문 복사**를 눌러 ChatGPT에 붙여넣으세요.
+제목을 바꿀 수 있고 일시 정지 버튼과 동작 줄이기 설정을 지원하는 반응형 웹페이지 코드를 요청합니다.
+생성한 HTML과 같은 폴더에 원래 파일명으로 영상을 저장하세요. 이 방법은 Blender 설치가 필요 없습니다.
+
+## OpenAI Codex
+
+[Codex CLI](https://developers.openai.com/codex/cli/)로 이 저장소에서 스킬과 장면 10종, 렌더 도구를 함께 설치하세요.
+Blender 등 [렌더에 필요한 프로그램](#필요한-것)은 별도로 준비해야 합니다.
+
+```bash
+codex plugin marketplace add opskill/banner-loop
+codex plugin add banner-loop@opskill
+```
+
+작업 폴더에서 새 Codex 세션을 열고 이렇게 요청해 보세요.
+
+> banner-loop로 CDN 행성의 첫 프레임을 렌더해 줘. PNG를 먼저 보여주고 5초 루프는 내가 확인한 뒤에 만들어 줘.
+
+미리보기는 `./out/concepts/video/stills/`에 저장됩니다. 장면을 직접 수정하려면 저장소를 클론해서 작업하세요.
+설치 상태는 `codex plugin list --marketplace opskill`로 확인할 수 있습니다.
 
 ## Claude Code 플러그인으로 설치
 

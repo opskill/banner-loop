@@ -21,7 +21,7 @@ if (!existsSync(script)) {
   process.exit(1);
 }
 
-mkdirSync(join(root, "out"), { recursive: true });
+mkdirSync(process.env.BANNER_LOOP_OUT || join(root, "out"), { recursive: true });
 
 const bin = process.env.BLENDER_BIN || "blender";
 // Blender executes scripts in order. A failed lock must stop the scene.

@@ -4,9 +4,42 @@ const caption = document.getElementById('headline');
 const zone = document.getElementById('zone');
 const play = document.getElementById('play');
 const scenes = [...document.querySelectorAll('.strip button')];
+const promptText = document.getElementById('chat-prompt');
+const copyPrompt = document.getElementById('copy-prompt');
+const feedback = document.getElementById('copy-feedback');
+const korean = document.documentElement.lang === 'ko';
 const base = 'https://banner-loop-demo.vercel.app/videos/';
 const files = 'https://github.com/opskill/banner-loop/releases/download/v0.2.0/';
 let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function updatePrompt() {
+  const scene = scenes.find(b => b.getAttribute('aria-pressed') === 'true');
+  const name = scene.textContent.trim();
+  const filename = scene.dataset.key + '_1920x540.mp4';
+  const title = JSON.stringify(field.value.trim());
+  const poster = scene.querySelector('img').src;
+  promptText.value = korean
+    ? `웹사이트 첫 화면에 banner-loop의 ‘${name}’ 영상을 배경으로 넣는 HTML, CSS, JavaScript 예제를 만들어 줘.
+영상 파일은 HTML과 같은 폴더에 있는 ${filename}이야. 제목 ${title}은 HTML 텍스트로 가운데에 배치하고 비어 있으면 생략해 줘.
+영상은 32:9 비율이고 5초 길이야. 음소거 반복 재생, 일시 정지 버튼, 모바일 화면 잘림과 글자 대비를 고려해 줘. 동작 줄이기를 켠 사용자는 포스터만 보게 해 줘.
+포스터 이미지: ${poster}`
+    : `Build a responsive website hero in HTML, CSS and JavaScript using the “${name}” background from banner-loop.
+The file ${filename} is next to the HTML. Centre the headline ${title} as editable HTML text. Omit it if empty.
+The video is a five-second 32:9 loop. Include muted inline playback, a pause button, mobile cropping and readable contrast. Show only the poster when reduced motion is preferred.
+Poster image: ${poster}`;
+  feedback.textContent = '';
+}
+copyPrompt.onclick = async () => {
+  const text = promptText.value;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (promptText.value === text) feedback.textContent = korean ? '복사했습니다.' : 'Copied.';
+  } catch {
+    promptText.closest('details').open = true;
+    promptText.select();
+    feedback.textContent = korean ? '선택한 요청문을 직접 복사하세요.' : 'Copy the selected prompt manually.';
+  }
+};
 
 function syncPlay() {
   play.setAttribute('aria-label', video.paused ? play.dataset.play : play.dataset.pause);
@@ -36,10 +69,11 @@ function choose(scene) {
   document.querySelectorAll('[data-size]').forEach(a => {
     a.href = files + key + '_' + a.dataset.size + '.mp4';
   });
+  updatePrompt();
   run();
 }
 scenes.forEach(b => b.onclick = () => choose(b));
-field.oninput = () => { caption.textContent = field.value; };
+field.oninput = () => { caption.textContent = field.value; updatePrompt(); };
 zone.onchange = () => video.parentElement.toggleAttribute('data-zone', zone.checked);
 field.oninput();
 zone.onchange();

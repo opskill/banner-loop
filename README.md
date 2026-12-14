@@ -1,14 +1,14 @@
 <p align="center"><img src=".github/opskill-logo.svg" width="96" alt="opskill"></p>
 
-# banner-loop · Blender hero videos for Claude Code
+# banner-loop · Blender hero videos for OpenAI Codex and Claude Code
 
 **English** · [한국어](README.ko.md)
 
 Try your headline over **10 looping website backgrounds** made in Blender. Download a five-second 32:9 MP4
-or use the **Claude Code skill** to change the lighting, motion and geometry of the scene.
+and ask **ChatGPT** for the HTML, or use **OpenAI Codex** or **Claude Code** to render a new scene.
 The text stays in your HTML so you can edit it without rendering again.
 
-**[Preview with your own headline](https://opskill.github.io/banner-loop/)** · [Download MP4s](https://github.com/opskill/banner-loop/releases/tag/v0.2.0) · [Install the plugin](#install-as-a-claude-code-plugin) · [Compare resolutions](https://banner-loop-demo.vercel.app)
+**[Preview with your own headline](https://opskill.github.io/banner-loop/)** · [Download MP4s](https://github.com/opskill/banner-loop/releases/tag/v0.2.0) · [ChatGPT](#chatgpt) · [OpenAI Codex](#openai-codex) · [Claude Code](#install-as-a-claude-code-plugin) · [Compare resolutions](https://banner-loop-demo.vercel.app)
 
 Start with [CDN planet, 422 KB](https://github.com/opskill/banner-loop/releases/download/v0.2.0/03_cdn_planet_1920x540.mp4).
 The pipeline measures the loop seam, changes in frame brightness and highlights behind your headline.
@@ -104,6 +104,30 @@ Use separate output keys for concurrent jobs. Frame preparation and encoding hap
 Before upgrading from 0.3.0, let older jobs finish. If you set `BANNER_LOOP_LOCK`, use the same absolute
 path to a regular file in a trusted, existing directory for all jobs sharing a GPU. The previous directory
 format is unsupported. A lock error stops the render. Run `python3 -m unittest discover -s tests` to test the queue.
+
+## ChatGPT
+
+Choose a scene and type a headline in the [preview](https://opskill.github.io/banner-loop/).
+Download the 1920×540 MP4, select **Copy ChatGPT prompt** and paste it into ChatGPT.
+The prompt asks for a responsive HTML hero with editable text, a pause button and a reduced-motion fallback.
+Save the video beside the generated HTML with its original filename. This workflow works without Blender.
+
+## OpenAI Codex
+
+Use [Codex CLI](https://developers.openai.com/codex/cli/) to install the skill, 10 scenes and render tools from this repository.
+The [rendering requirements](#requirements) are separate.
+
+```bash
+codex plugin marketplace add opskill/banner-loop
+codex plugin add banner-loop@opskill
+```
+
+Start a new Codex session in your project and ask:
+
+> Use banner-loop to render frame 1 of the CDN planet. Show me the PNG before rendering the five-second loop.
+
+Look in `./out/concepts/video/stills/` for the preview. For custom scenes, work in a clone of this repository.
+To check the installation, run `codex plugin list --marketplace opskill`.
 
 ## Install as a Claude Code plugin
 
