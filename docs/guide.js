@@ -20,7 +20,7 @@ function updatePrompt() {
   const poster = scene.querySelector('img').src;
   promptText.value = korean
     ? `웹사이트 첫 화면에 banner-loop의 ‘${name}’ 영상을 배경으로 넣는 HTML, CSS, JavaScript 예제를 만들어 줘.
-영상 파일은 HTML과 같은 폴더에 있는 ${filename}이야. 제목 ${title}은 HTML 텍스트로 가운데에 배치하고 비어 있으면 생략해 줘.
+영상 파일은 HTML과 같은 폴더에 있고 파일명은 ${filename}이야. 제목으로 ${title} 문구를 가운데에 HTML 텍스트로 넣고 비어 있으면 생략해 줘.
 영상은 32:9 비율이고 5초 길이야. 음소거 반복 재생, 일시 정지 버튼, 모바일 화면 잘림과 글자 대비를 고려해 줘. 동작 줄이기를 켠 사용자는 포스터만 보게 해 줘.
 포스터 이미지: ${poster}`
     : `Build a responsive website hero in HTML, CSS and JavaScript using the “${name}” background from banner-loop.
@@ -40,6 +40,34 @@ copyPrompt.onclick = async () => {
     feedback.textContent = korean ? '선택한 요청문을 직접 복사하세요.' : 'Copy the selected prompt manually.';
   }
 };
+
+document.querySelectorAll('#install pre[data-for]').forEach(block => {
+  const heading = document.getElementById(block.dataset.for);
+  const button = document.createElement('button');
+  const label = korean ? '설치 명령 복사' : 'Copy commands';
+  button.type = 'button';
+  button.className = 'copy-command';
+  button.textContent = label;
+  button.setAttribute('aria-label', heading.textContent + ' ' + label);
+  button.setAttribute('aria-live', 'polite');
+  heading.append(button);
+  let timer;
+  button.onclick = async () => {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(block.textContent);
+      button.textContent = korean ? '복사했습니다.' : 'Copied.';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(block);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = korean ? '직접 복사하세요.' : 'Copy selection';
+    }
+    timer = setTimeout(() => { button.textContent = label; }, 2500);
+  };
+});
 
 function syncPlay() {
   play.setAttribute('aria-label', video.paused ? play.dataset.play : play.dataset.pause);

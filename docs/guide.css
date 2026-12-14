@@ -41,7 +41,11 @@ section{border-top:1px solid var(--line);padding:36px 0;display:grid;grid-templa
 h2{font-size:clamp(28px,3vw,44px);line-height:1.1;letter-spacing:-.045em}
 #install h3{margin:0 0 7px;font-size:21px;letter-spacing:-.025em}
 #install h3:not(:first-child){margin-top:24px}
-#install pre{margin:10px 0}
+#install pre{margin:10px 0;word-break:normal;overflow-wrap:normal;overflow-x:auto;line-height:1.4}
+#install h3{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#install .copy-command{color:var(--accent);font-size:13px;font-weight:600;padding:6px 0}
+#install .copy-command:hover{text-decoration:underline}
+#install pre:focus{outline:2px solid var(--accent)}
 #copy-prompt{margin:14px 12px 8px 0;padding:10px 16px;color:white;background:var(--accent);border-radius:4px;font-weight:bold;font-size:14px}
 #copy-prompt:hover{background:#0d3496}
 #install summary{cursor:pointer;color:var(--accent);font-size:14px}
@@ -84,6 +88,6 @@ figcaption{left:12px;top:10px;font-size:10px}
 th,td{font-size:12px;padding:7px 2px}
 section{padding:25px 0}
 pre{padding:12px}
-code{font-size:13px}
+code{font-size:12px}
 }
 @media(max-width:390px){nav a:first-child{display:none}}
