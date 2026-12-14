@@ -24,9 +24,13 @@ if (!existsSync(script)) {
 mkdirSync(join(root, "out"), { recursive: true });
 
 const bin = process.env.BLENDER_BIN || "blender";
+// Blender executes scripts in order. A failed lock must stop the scene.
+const beforeScene = process.env.BANNER_LOOP_SERIALIZE === "1"
+  ? ["--python-exit-code", "1", "-P", join(root, "tools", "gpu_lock.py")]
+  : [];
 const result = spawnSync(
   bin,
-  ["-b", "--factory-startup", "-noaudio", "-P", script, "--", ...sceneArgs],
+  ["-b", "--factory-startup", "-noaudio", ...beforeScene, "-P", script, "--", ...sceneArgs],
   { cwd: root, stdio: "inherit" },
 );
 

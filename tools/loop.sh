@@ -32,7 +32,6 @@ APP=$(cd "$(dirname "$0")/.." && pwd)
 OUTROOT=${BANNER_LOOP_OUT:-$APP/out}   # set BANNER_LOOP_OUT when installed as a plugin (cache dir is replaced on update)
 V=$OUTROOT/concepts/video
 BLENDER_BIN=${BLENDER_BIN:-/Applications/Blender.app/Contents/MacOS/Blender}
-LOCK=${BANNER_LOOP_LOCK:-/tmp/blender_concept.lock}   # shared with other renderers on this machine
 
 die() { echo "loop.sh: $*" >&2; exit 2; }
 posint() { [[ $2 =~ ^[0-9]+$ ]] && [ $((10#$2)) -ge 1 ] || die "$1 must be a positive integer (got '$2')"; }
@@ -113,43 +112,12 @@ if [ -z "$still" ] && [ $encode = 1 ]; then
   fi
 fi
 
-# ---- shared GPU lock: mkdir $LOCK, pid in $LOCK/pid; released on exit / Ctrl-C ----
-held=0
-release_lock() { if [ $held = 1 ]; then rm -f "$LOCK/pid"; rmdir "$LOCK" 2>/dev/null || true; held=0; fi; }
-trap release_lock EXIT
-trap 'release_lock; exit 130' INT
-trap 'release_lock; exit 143' TERM
-alive() { kill -0 "$1" 2>/dev/null || ps -p "$1" >/dev/null 2>&1; }
-acquire_lock() {
-  local said="" pid
-  until mkdir "$LOCK" 2>/dev/null; do
-    pid=$(cat "$LOCK/pid" 2>/dev/null || true)
-    if [[ $pid =~ ^[0-9]+$ ]] && ! alive "$pid"; then
-      # stale: holder died without releasing. Move it aside atomically so two waiters can't both take over.
-      if mv "$LOCK" "$LOCK.stale.$$" 2>/dev/null; then
-        echo "GPU lock held by dead pid $pid: taking over" >&2
-        rm -rf "$LOCK.stale.$$"
-        continue
-      fi
-    fi
-    if [ "$said" != "${pid:-?}" ]; then
-      if [ -n "$pid" ]; then echo "waiting for GPU lock (held by pid $pid)…" >&2
-      else echo "waiting for GPU lock $LOCK (no pid recorded; remove it if no Blender is running)…" >&2; fi
-      said=${pid:-?}
-    fi
-    sleep 5
-  done
-  held=1
-  echo $$ > "$LOCK/pid"
-}
-
-blender() { # LOG args... -> one Blender run (output to LOG), under the shared GPU lock
-  local rc=0 log=$1; shift
-  if [ $lock = 1 ]; then acquire_lock; fi
+# Blender owns the lock, so a launcher crash cannot release it mid-render.
+blender() {
+  local log=$1; shift
   (cd "$APP" && env "${envs[@]+"${envs[@]}"}" BANNER_LOOP_SIZE="$size" BLENDER_BIN="$BLENDER_BIN" RENDER_GPU_ONLY=1 \
-    node bin/blender.mjs "$scene" --engine cycles --spp "$spp" "$@") > "$log" 2>&1 || rc=$?
-  release_lock
-  return $rc
+    BANNER_LOOP_SERIALIZE="$lock" BANNER_LOOP_LOCK="${BANNER_LOOP_LOCK:-}" \
+    node bin/blender.mjs "$scene" --engine cycles --spp "$spp" "$@") > "$log" 2>&1
 }
 
 if [ -n "$still" ]; then

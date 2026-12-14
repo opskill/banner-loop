@@ -96,10 +96,14 @@ p99.9 luma is > 160):
 | frame-mean pumping | within ~±8 % |
 | centre 30 % max luma | ideally < ~120 (headline zone stays calm) |
 
-**Shared GPU lock.** Each Blender run takes `/tmp/blender_concept.lock` (`mkdir`/`rmdir`, holder pid in `pid`) and waits
-25 s between chunks, so several agents or jobs can queue on one GPU without fighting. A waiting run prints who holds it.
-The lock is released on exit and Ctrl-C; if its holder died anyway, the next run takes it over. A lock without a pid
-(older tools) is never taken over: remove it once no Blender process is running.
+**Render queue.** By default, `tools/loop.sh` serializes Blender renders for the current user and pauses
+25 seconds between chunks. Each Blender process holds an OS lock on `~/.cache/banner-loop/gpu.lock`
+while running the scene. Exit or a crash releases the lock automatically. The empty file stays in place.
+Use separate output keys for concurrent jobs. Frame preparation and encoding happen outside the queue.
+
+Before upgrading from 0.3.0, let older jobs finish. If you set `BANNER_LOOP_LOCK`, use the same absolute
+path to a regular file in a trusted, existing directory for all jobs sharing a GPU. The previous directory
+format is unsupported. A lock error stops the render. Run `python3 -m unittest discover -s tests` to test the queue.
 
 ## Install as a Claude Code plugin
 

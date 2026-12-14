@@ -31,7 +31,7 @@ R/tools/loop.sh --scene concept_cable_trays --key 10_cable_trays
 | `--size WxH` | `1920x540` | other formats (Shorts 1080x1920, feed 1080x1350) — scene must read `lib.loop_size()`; >1920x1080 needs `--upscale none` |
 | `--frames A-B` | `1-150` | 5 s @ 30 fps; partial re-render of a range |
 | `--spp N` | `64` | 96 for noisy macro scenes (fiber, ix_hub); 32 for drafts |
-| `--chunk N` | `50` | frames per GPU-lock hold |
+| `--chunk N` | `50` | frames per Blender run |
 | `--still F` | – | one test frame (do 1, 75, 150 before a full run) |
 | `--resume` | off | continue after a crash |
 | `--upscale 4k\|none` | `4k` | `none` = 1920 only (non-macOS) |
@@ -45,12 +45,11 @@ R/tools/loop.sh --scene concept_cable_trays --key 10_cable_trays
 Long runs: start in the background, give the user an ETA, don't poll. M2 Pro: 7–23 s/frame (17–57 min per loop),
 upscale ≈ 5 min 20 s. Never render 3840x1080 directly — ~4x the render time; render 1920 and upscale.
 
-## Shared GPU lock
+## Concurrent renders
 
-`tools/loop.sh` manages its own render queue using `/tmp/blender_concept.lock`. Let the script wait for
-the current job and recover locks with a recorded, inactive PID. Never remove a lock manually or stop another
-job. If the script reports a lock with no PID, report the blocked queue to the user. After a crash, use
-`--resume` to render missing frames and replace empty placeholders.
+Use a distinct output key for each job. The default queue runs one Blender render at a time per user.
+Let waiting jobs proceed automatically. If a render is interrupted, run the same command with `--resume`
+after the previous run ends.
 
 ## Banner rules for scenes
 
