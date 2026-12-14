@@ -152,7 +152,7 @@ npx skills add opskill/banner-loop --skill banner-loop -a claude-code --copy
 ```
 
 Other ways to get the skill:
-- **Clone and open** the repo in Claude Code — the skill is picked up from `.claude/skills/` automatically.
+- **Clone and open** the repo in Claude Code if Git checks out symlinks. On Windows, if `.claude/skills/banner-loop` is a text file, use the plugin commands above.
 - **Manual copy**: `cp -r skills/banner-loop ~/.claude/skills/` (the skill then expects a clone of this repo).
 - **One session only**: `claude --plugin-dir /path/to/banner-loop`.
 

@@ -151,7 +151,7 @@ npx skills add opskill/banner-loop --skill banner-loop -a claude-code --copy
 ```
 
 다른 방법:
-- **클론해서 열기**: 저장소를 Claude Code로 열면 `.claude/skills/`의 스킬이 자동으로 잡힙니다.
+- **클론해서 열기**: Git이 심볼릭 링크를 지원하는 환경에서 저장소를 Claude Code로 열면 됩니다. Windows에서 `.claude/skills/banner-loop`가 텍스트 파일로 보이면 위의 플러그인 설치 명령을 사용하세요.
 - **직접 복사**: `cp -r skills/banner-loop ~/.claude/skills/` (이 경우 스킬은 이 저장소의 클론이 있다고 가정합니다).
 - **한 세션만**: `claude --plugin-dir /path/to/banner-loop`.
 
