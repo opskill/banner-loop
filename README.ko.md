@@ -1,6 +1,6 @@
 <p align="center"><img src=".github/opskill-logo.svg" width="96" alt="opskill"></p>
 
-# banner-loop · OpenAI Codex와 Claude Code로 만드는 웹사이트 배경 영상
+# banner-loop · 히어로 배너 모션 디자인: OpenAI Codex와 Claude Code로 만드는 웹사이트 배경 영상
 
 [English](README.md) · **한국어**
 
@@ -171,6 +171,22 @@ Blender 버전별 차이는 `lib.py` 안에서만 처리합니다.
 ```bash
 tools/loop.sh --scene my_scene --key my_scene_shorts --size 1080x1920 --upscale none
 ```
+
+## 자주 묻는 질문
+
+**Canva 같은 배너 디자인 도구인가요?** 아닙니다. 정지 이미지 배너가 아니라 움직이는 히어로 배경 영상을 만듭니다.
+제목은 영상 위의 HTML 텍스트로 남아 다시 렌더하지 않고 고치거나 번역할 수 있고, 검색 엔진과 스크린 리더도 읽을 수 있습니다.
+
+**웹사이트에 반복 배경 영상을 어떻게 넣나요?** [릴리스](https://github.com/opskill/banner-loop/releases/tag/v0.2.0)에서
+1920×540 MP4를 받고 [미리보기 페이지](https://opskill.github.io/banner-loop/ko/)의 ChatGPT 요청문을 복사하세요.
+`<video muted autoplay loop playsinline poster="…">`로 넣고, 일시 정지 버튼을 두고, `prefers-reduced-motion`일 때는 포스터만 보여 주세요.
+
+**Blender가 꼭 필요한가요?** 공개된 MP4를 쓸 때는 필요 없습니다. 새 장면을 렌더할 때만 Blender와 Node.js, FFmpeg, Python이 필요합니다.
+
+**영상 크기는요?** 5초, 30fps 150프레임, H.264 MP4로 1920×540과 3840×1080입니다(1920×540은 0.4~2.4MB).
+쇼츠용 1080×1920 같은 다른 크기는 `--size`로 렌더하세요.
+
+**상업적으로 써도 되나요?** 네. 코드는 MIT, 텍스처는 CC0이고 직접 렌더한 영상은 사용자의 것입니다.
 
 ## 에셋과 라이선스
 

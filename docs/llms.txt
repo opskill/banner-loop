@@ -1,0 +1,25 @@
+# banner-loop
+
+> Free, MIT-licensed plugin for OpenAI Codex and Claude Code for hero banner motion design. It renders Blender scenes into seamless five-second 32:9 loop videos (1920×540 and 3840×1080 H.264 MP4) for website hero sections, with a dark, calm centre for an HTML headline, and checks the loop seam and brightness.
+
+banner-loop makes moving website backgrounds, not static image banners. The headline stays as HTML text over the video. Ready-made MP4s need no Blender; rendering new scenes needs Bash, Blender 5.x, Node.js 20+, FFmpeg and Python with NumPy and Pillow. The optional 2× AI upscale to 3840×1080 needs Apple silicon and macOS 26+. Code is MIT, textures are CC0 (Poly Haven), rendered videos belong to the user.
+
+Install in Claude Code: `claude plugin marketplace add opskill/banner-loop` then `claude plugin install banner-loop@banner-loop`.
+Install in Codex: `codex plugin marketplace add opskill/banner-loop` then `codex plugin add banner-loop@opskill`.
+
+## Docs
+
+- [Live preview with your headline](https://opskill.github.io/banner-loop/): try the 10 loops, copy a ChatGPT prompt that builds the hero HTML/CSS/JS
+- [Korean preview](https://opskill.github.io/banner-loop/ko/)
+- [README](https://github.com/opskill/banner-loop/blob/main/README.md): requirements, quick start, loop.sh options, writing a new scene
+- [Loop measurements](https://github.com/opskill/banner-loop/blob/main/docs/measurements.md): seam, brightness and centre-highlight results for every published MP4
+- [Skill instructions](https://github.com/opskill/banner-loop/blob/main/skills/banner-loop/SKILL.md)
+
+## Downloads
+
+- [Release v0.2.0](https://github.com/opskill/banner-loop/releases/tag/v0.2.0): 20 MP4s, 10 scenes × 2 sizes (CDN planet, GPU macro, cloud blocks, IX hub, fiber patch panel, rack close-up, cable trays, city data flow, security lattice, domain grid)
+
+## Optional
+
+- [Resolution comparison](https://banner-loop-demo.vercel.app/): 1920×540 render next to the 3840×1080 upscale
+- [skills.sh listing](https://skills.sh/opskill/banner-loop/banner-loop)

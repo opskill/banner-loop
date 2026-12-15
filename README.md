@@ -1,10 +1,10 @@
 <p align="center"><img src=".github/opskill-logo.svg" width="96" alt="opskill"></p>
 
-# banner-loop · Blender hero videos for OpenAI Codex and Claude Code
+# banner-loop · Hero banner motion design with Blender, OpenAI Codex and Claude Code
 
 **English** · [한국어](README.ko.md)
 
-Try your headline over **10 looping website backgrounds** made in Blender. Download a five-second 32:9 MP4
+Hero banner motion design for websites: try your headline over **10 seamless looping backgrounds** made in Blender. Download a five-second 32:9 MP4
 and ask **ChatGPT** for the HTML, or use **OpenAI Codex** or **Claude Code** to render a new scene.
 The text stays in your HTML so you can edit it without rendering again.
 
@@ -171,6 +171,24 @@ upscaler takes at most 1920×1080 input, so render portrait sizes with `--upscal
 ```bash
 tools/loop.sh --scene my_scene --key my_scene_shorts --size 1080x1920 --upscale none
 ```
+
+## FAQ
+
+**Is this a banner design tool like Canva?** No. It makes moving hero backgrounds, not static image banners.
+The headline stays as HTML text over the video, so you can edit or translate it without rendering again,
+and search engines and screen readers can read it.
+
+**How do I add a looping video background to my website?** Download a 1920×540 MP4 from the
+[release](https://github.com/opskill/banner-loop/releases/tag/v0.2.0) and copy the ChatGPT prompt on the
+[preview page](https://opskill.github.io/banner-loop/). Use `<video muted autoplay loop playsinline poster="…">`,
+add a pause button and show only the poster when `prefers-reduced-motion` is set.
+
+**Do I need Blender?** Not for the published MP4s. You need it (plus Node.js, FFmpeg and Python) only to render new scenes.
+
+**What sizes are the videos?** Five seconds, 150 frames at 30 fps, H.264 MP4 at 1920×540 and 3840×1080
+(0.4–2.4 MB at 1920×540). Render other sizes, such as 1080×1920 for Shorts, with `--size`.
+
+**Can I use them commercially?** Yes. Code is MIT, textures are CC0 and the videos you render are yours.
 
 ## Assets and licenses
 

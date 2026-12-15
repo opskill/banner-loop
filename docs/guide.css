@@ -51,6 +51,9 @@ h2{font-size:clamp(28px,3vw,44px);line-height:1.1;letter-spacing:-.045em}
 #install summary{cursor:pointer;color:var(--accent);font-size:14px}
 #chat-prompt{display:block;width:100%;height:13em;padding:12px;margin:8px 0;font:inherit;color:var(--ink);border:1px solid var(--line);resize:vertical}
 #install .small{margin-top:14px}
+#faq h3{margin:0 0 6px;font-size:19px;letter-spacing:-.02em}
+#faq p+h3{margin-top:22px}
+#faq p{color:var(--muted);max-width:760px}
 p+p,pre+p{margin-top:12px}
 section a{color:var(--accent)}
 pre{position:relative;padding:20px;background:#141a1c;color:#ebf7f6;border-radius:5px;white-space:pre-wrap;word-break:break-all;line-height:1.65}

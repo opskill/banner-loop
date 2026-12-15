@@ -3,40 +3,381 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>banner-loop | OpenAI Codex와 Claude Code로 만드는 웹사이트 배경 영상</title>
-  <meta name="description" content="배경 영상 10종에 내 문구를 올리고 MP4와 ChatGPT용 요청문을 받아 보세요. OpenAI Codex 또는 Claude Code로 Blender 장면을 바꾸고 반복 구간과 밝기를 검사할 수 있습니다.">
+  <title>banner-loop | 히어로 배너 모션 디자인 · 웹사이트 배경 영상 (Blender, Codex, Claude Code)</title>
+  <meta name="description" content="무료 히어로 배너 모션 디자인. 끊김 없는 32:9 웹사이트 배경 영상 10종에 내 문구를 올려 보고 MP4와 ChatGPT용 요청문을 받으세요. OpenAI Codex나 Claude Code로 Blender 장면을 새로 렌더할 수 있습니다.">
   <link rel="canonical" href="https://opskill.github.io/banner-loop/ko/">
   <link rel="alternate" hreflang="en" href="https://opskill.github.io/banner-loop/">
   <link rel="alternate" hreflang="ko" href="https://opskill.github.io/banner-loop/ko/">
   <link rel="alternate" hreflang="x-default" href="https://opskill.github.io/banner-loop/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://opskill.github.io/banner-loop/ko/">
-  <meta property="og:title" content="banner-loop | OpenAI Codex와 Claude Code로 만드는 웹사이트 배경 영상">
-  <meta property="og:description" content="배경 영상 10종에 내 문구를 올리고 MP4와 ChatGPT용 요청문을 받아 보세요. OpenAI Codex 또는 Claude Code로 Blender 장면을 바꾸고 반복 구간과 밝기를 검사할 수 있습니다.">
-  <meta property="og:image" content="https://opskill.github.io/banner-loop/examples/03_cdn_planet.jpg">
+  <meta property="og:title" content="banner-loop | 히어로 배너 모션 디자인 · 웹사이트 배경 영상 (Blender, Codex, Claude Code)">
+  <meta property="og:description" content="무료 히어로 배너 모션 디자인. 끊김 없는 32:9 웹사이트 배경 영상 10종에 내 문구를 올려 보고 MP4와 ChatGPT용 요청문을 받으세요. OpenAI Codex나 Claude Code로 Blender 장면을 새로 렌더할 수 있습니다.">
+  <meta property="og:image" content="https://opskill.github.io/banner-loop/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="banner-loop: 빛나는 네트워크 궤적이 있는 행성이 반복되는 32:9 히어로 배너 영상">
+  <meta property="og:site_name" content="banner-loop">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:video" content="https://github.com/opskill/banner-loop/releases/download/v0.2.0/03_cdn_planet_1920x540.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1920">
+  <meta property="og:video:height" content="540">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="banner-loop | 히어로 배너 모션 디자인 · 웹사이트 배경 영상 (Blender, Codex, Claude Code)">
+  <meta name="twitter:description" content="무료 히어로 배너 모션 디자인. 끊김 없는 32:9 웹사이트 배경 영상 10종에 내 문구를 올려 보고 MP4와 ChatGPT용 요청문을 받으세요. OpenAI Codex나 Claude Code로 Blender 장면을 새로 렌더할 수 있습니다.">
+  <meta name="twitter:image" content="https://opskill.github.io/banner-loop/og.jpg">
+  <meta name="twitter:image:alt" content="banner-loop: 빛나는 네트워크 궤적이 있는 행성이 반복되는 32:9 히어로 배너 영상">
+  <meta name="keywords" content="히어로 배너, 배너 디자인, 모션 디자인, 웹사이트 배경 영상, 반복 영상, 루프 영상, Blender, Claude Code 플러그인, Codex 플러그인">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
   <link rel="icon" href="../logo.svg">
   <link rel="stylesheet" href="../guide.css">
   <script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "SoftwareSourceCode",
-  "name": "banner-loop",
-  "url": "https://opskill.github.io/banner-loop/ko/",
-  "codeRepository": "https://github.com/opskill/banner-loop",
-  "description": "배경 영상 10종에 내 문구를 올리고 MP4와 ChatGPT용 요청문을 받아 보세요. OpenAI Codex 또는 Claude Code로 Blender 장면을 바꾸고 반복 구간과 밝기를 검사할 수 있습니다.",
-  "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE",
-  "programmingLanguage": [
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://opskill.github.io/banner-loop/#website",
+   "url": "https://opskill.github.io/banner-loop/",
+   "name": "banner-loop",
+   "inLanguage": [
+    "en",
+    "ko"
+   ],
+   "publisher": {
+    "@id": "https://github.com/opskill#org"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://github.com/opskill#org",
+   "name": "opskill",
+   "url": "https://github.com/opskill",
+   "logo": "https://opskill.github.io/banner-loop/logo.svg"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://opskill.github.io/banner-loop/ko/#page",
+   "url": "https://opskill.github.io/banner-loop/ko/",
+   "name": "banner-loop | 히어로 배너 모션 디자인 · 웹사이트 배경 영상 (Blender, Codex, Claude Code)",
+   "description": "무료 히어로 배너 모션 디자인. 끊김 없는 32:9 웹사이트 배경 영상 10종에 내 문구를 올려 보고 MP4와 ChatGPT용 요청문을 받으세요. OpenAI Codex나 Claude Code로 Blender 장면을 새로 렌더할 수 있습니다.",
+   "inLanguage": "ko",
+   "isPartOf": {
+    "@id": "https://opskill.github.io/banner-loop/#website"
+   },
+   "primaryImageOfPage": "https://opskill.github.io/banner-loop/og.jpg",
+   "about": {
+    "@id": "https://opskill.github.io/banner-loop/#app"
+   },
+   "dateModified": "2026-12-15"
+  },
+  {
+   "@type": [
+    "SoftwareApplication",
+    "SoftwareSourceCode"
+   ],
+   "@id": "https://opskill.github.io/banner-loop/#app",
+   "name": "banner-loop",
+   "description": "무료 히어로 배너 모션 디자인. 끊김 없는 32:9 웹사이트 배경 영상 10종에 내 문구를 올려 보고 MP4와 ChatGPT용 요청문을 받으세요. OpenAI Codex나 Claude Code로 Blender 장면을 새로 렌더할 수 있습니다.",
+   "url": "https://opskill.github.io/banner-loop/ko/",
+   "codeRepository": "https://github.com/opskill/banner-loop",
+   "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE",
+   "applicationCategory": "DesignApplication",
+   "applicationSubCategory": "Motion design / website hero banner video",
+   "operatingSystem": "macOS, Linux",
+   "softwareRequirements": "Blender 5.x, Node.js 20+, FFmpeg, Python 3 with NumPy and Pillow",
+   "programmingLanguage": [
     "Python",
     "JavaScript",
     "Bash"
-  ],
-  "inLanguage": "ko",
-  "author": {
-    "@type": "Organization",
-    "name": "opskill",
-    "url": "https://github.com/opskill"
+   ],
+   "keywords": "히어로 배너, 배너 디자인, 모션 디자인, 웹사이트 배경 영상, 반복 영상, 루프 영상, Blender, Claude Code 플러그인, Codex 플러그인",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "downloadUrl": "https://github.com/opskill/banner-loop/releases/tag/v0.2.0",
+   "softwareVersion": "0.2.0",
+   "image": "https://opskill.github.io/banner-loop/og.jpg",
+   "screenshot": "https://opskill.github.io/banner-loop/examples/10_cable_trays.jpg",
+   "author": {
+    "@id": "https://github.com/opskill#org"
+   },
+   "isAccessibleForFree": true
   },
-  "image": "https://opskill.github.io/banner-loop/examples/10_cable_trays.jpg"
+  {
+   "@type": "ItemList",
+   "@id": "https://opskill.github.io/banner-loop/ko/#loops",
+   "name": "히어로 배너 영상 10종",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "VideoObject",
+      "name": "CDN 행성 — 끊김 없는 32:9 히어로 배너 영상",
+      "description": "Blender로 렌더한 5초짜리 32:9 웹사이트 배경 반복 영상(CDN 행성). 가운데를 어둡게 비워 HTML 제목을 올릴 수 있습니다. 1920×540, 3840×1080 MP4.",
+      "thumbnailUrl": "https://opskill.github.io/banner-loop/examples/03_cdn_planet.jpg",
+      "contentUrl": "https://github.com/opskill/banner-loop/releases/download/v0.2.0/03_cdn_planet_1920x540.mp4",
+      "uploadDate": "2026-11-20T07:07:34Z",
+      "duration": "PT5S",
+      "encodingFormat": "video/mp4",
+      "width": 1920,
+      "height": 540,
+      "contentSize": "422482 B",
+      "isFamilyFriendly": true,
+      "inLanguage": "ko",
+      "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "VideoObject",
+      "name": "GPU 매크로 — 끊김 없는 32:9 히어로 배너 영상",
+      "description": "Blender로 렌더한 5초짜리 32:9 웹사이트 배경 반복 영상(GPU 매크로). 가운데를 어둡게 비워 HTML 제목을 올릴 수 있습니다. 1920×540, 3840×1080 MP4.",
+      "thumbnailUrl": "https://opskill.github.io/banner-loop/examples/06_gpu_macro.jpg",
+      "contentUrl": "https://github.com/opskill/banner-loop/releases/download/v0.2.0/06_gpu_macro_1920x540.mp4",
+      "uploadDate": "2026-11-20T07:07:34Z",
+      "duration": "PT5S",
+      "encodingFormat": "video/mp4",
+      "width": 1920,
+      "height": 540,
+      "contentSize": "838889 B",
+      "isFamilyFriendly": true,
+      "inLanguage": "ko",
+      "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "VideoObject",
+      "name": "클라우드 블록 — 끊김 없는 32:9 히어로 배너 영상",
+      "description": "Blender로 렌더한 5초짜리 32:9 웹사이트 배경 반복 영상(클라우드 블록). 가운데를 어둡게 비워 HTML 제목을 올릴 수 있습니다. 1920×540, 3840×1080 MP4.",
+      "thumbnailUrl": "https://opskill.github.io/banner-loop/examples/05_cloud_blocks.jpg",
+      "contentUrl": "https://github.com/opskill/banner-loop/releases/download/v0.2.0/05_cloud_blocks_1920x540.mp4",
+      "uploadDate": "2026-11-20T07:07:34Z",
+      "duration": "PT5S",
+      "encodingFormat": "video/mp4",
+      "width": 1920,
+      "height": 540,
+      "contentSize": "1181351 B",
+      "isFamilyFriendly": true,
+      "inLanguage": "ko",
+      "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "VideoObject",
+      "name": "IX 허브 — 끊김 없는 32:9 히어로 배너 영상",
+      "description": "Blender로 렌더한 5초짜리 32:9 웹사이트 배경 반복 영상(IX 허브). 가운데를 어둡게 비워 HTML 제목을 올릴 수 있습니다. 1920×540, 3840×1080 MP4.",
+      "thumbnailUrl": "https://opskill.github.io/banner-loop/examples/01_ix_hub.jpg",
+      "contentUrl": "https://github.com/opskill/banner-loop/releases/download/v0.2.0/01_ix_hub_1920x540.mp4",
+      "uploadDate": "2026-11-20T07:07:34Z",
+      "duration": "PT5S",
+      "encodingFormat": "video/mp4",
+      "width": 1920,
+      "height": 540,
+      "contentSize": "618073 B",
+      "isFamilyFriendly": true,
+      "inLanguage": "ko",
+      "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "VideoObject",
+      "name": "광 패치 패널 — 끊김 없는 32:9 히어로 배너 영상",
+      "description": "Blender로 렌더한 5초짜리 32:9 웹사이트 배경 반복 영상(광 패치 패널). 가운데를 어둡게 비워 HTML 제목을 올릴 수 있습니다. 1920×540, 3840×1080 MP4.",
+      "thumbnailUrl": "https://opskill.github.io/banner-loop/examples/02_fiber_macro.jpg",
+      "contentUrl": "https://github.com/opskill/banner-loop/releases/download/v0.2.0/02_fiber_macro_1920x540.mp4",
+      "uploadDate": "2026-11-20T07:07:34Z",
+      "duration": "PT5S",
+      "encodingFormat": "video/mp4",
+      "width": 1920,
+      "height": 540,
+      "contentSize": "1068716 B",
+      "isFamilyFriendly": true,
+      "inLanguage": "ko",
+      "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "VideoObject",
+      "name": "랙 클로즈업 — 끊김 없는 32:9 히어로 배너 영상",
+      "description": "Blender로 렌더한 5초짜리 32:9 웹사이트 배경 반복 영상(랙 클로즈업). 가운데를 어둡게 비워 HTML 제목을 올릴 수 있습니다. 1920×540, 3840×1080 MP4.",
+      "thumbnailUrl": "https://opskill.github.io/banner-loop/examples/09_rack_closeup.jpg",
+      "contentUrl": "https://github.com/opskill/banner-loop/releases/download/v0.2.0/09_rack_closeup_1920x540.mp4",
+      "uploadDate": "2026-11-20T07:07:34Z",
+      "duration": "PT5S",
+      "encodingFormat": "video/mp4",
+      "width": 1920,
+      "height": 540,
+      "contentSize": "986008 B",
+      "isFamilyFriendly": true,
+      "inLanguage": "ko",
+      "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@type": "VideoObject",
+      "name": "케이블 트레이 — 끊김 없는 32:9 히어로 배너 영상",
+      "description": "Blender로 렌더한 5초짜리 32:9 웹사이트 배경 반복 영상(케이블 트레이). 가운데를 어둡게 비워 HTML 제목을 올릴 수 있습니다. 1920×540, 3840×1080 MP4.",
+      "thumbnailUrl": "https://opskill.github.io/banner-loop/examples/10_cable_trays.jpg",
+      "contentUrl": "https://github.com/opskill/banner-loop/releases/download/v0.2.0/10_cable_trays_1920x540.mp4",
+      "uploadDate": "2026-11-20T07:07:34Z",
+      "duration": "PT5S",
+      "encodingFormat": "video/mp4",
+      "width": 1920,
+      "height": 540,
+      "contentSize": "2439823 B",
+      "isFamilyFriendly": true,
+      "inLanguage": "ko",
+      "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@type": "VideoObject",
+      "name": "도시 데이터 흐름 — 끊김 없는 32:9 히어로 배너 영상",
+      "description": "Blender로 렌더한 5초짜리 32:9 웹사이트 배경 반복 영상(도시 데이터 흐름). 가운데를 어둡게 비워 HTML 제목을 올릴 수 있습니다. 1920×540, 3840×1080 MP4.",
+      "thumbnailUrl": "https://opskill.github.io/banner-loop/examples/04_city_dataflow.jpg",
+      "contentUrl": "https://github.com/opskill/banner-loop/releases/download/v0.2.0/04_city_dataflow_1920x540.mp4",
+      "uploadDate": "2026-11-20T07:07:34Z",
+      "duration": "PT5S",
+      "encodingFormat": "video/mp4",
+      "width": 1920,
+      "height": 540,
+      "contentSize": "1173201 B",
+      "isFamilyFriendly": true,
+      "inLanguage": "ko",
+      "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@type": "VideoObject",
+      "name": "보안 격자 — 끊김 없는 32:9 히어로 배너 영상",
+      "description": "Blender로 렌더한 5초짜리 32:9 웹사이트 배경 반복 영상(보안 격자). 가운데를 어둡게 비워 HTML 제목을 올릴 수 있습니다. 1920×540, 3840×1080 MP4.",
+      "thumbnailUrl": "https://opskill.github.io/banner-loop/examples/07_security_lattice.jpg",
+      "contentUrl": "https://github.com/opskill/banner-loop/releases/download/v0.2.0/07_security_lattice_1920x540.mp4",
+      "uploadDate": "2026-11-20T07:07:34Z",
+      "duration": "PT5S",
+      "encodingFormat": "video/mp4",
+      "width": 1920,
+      "height": 540,
+      "contentSize": "987205 B",
+      "isFamilyFriendly": true,
+      "inLanguage": "ko",
+      "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "item": {
+      "@type": "VideoObject",
+      "name": "도메인 그리드 — 끊김 없는 32:9 히어로 배너 영상",
+      "description": "Blender로 렌더한 5초짜리 32:9 웹사이트 배경 반복 영상(도메인 그리드). 가운데를 어둡게 비워 HTML 제목을 올릴 수 있습니다. 1920×540, 3840×1080 MP4.",
+      "thumbnailUrl": "https://opskill.github.io/banner-loop/examples/08_domain_grid.jpg",
+      "contentUrl": "https://github.com/opskill/banner-loop/releases/download/v0.2.0/08_domain_grid_1920x540.mp4",
+      "uploadDate": "2026-11-20T07:07:34Z",
+      "duration": "PT5S",
+      "encodingFormat": "video/mp4",
+      "width": 1920,
+      "height": 540,
+      "contentSize": "1602790 B",
+      "isFamilyFriendly": true,
+      "inLanguage": "ko",
+      "license": "https://github.com/opskill/banner-loop/blob/main/LICENSE"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://opskill.github.io/banner-loop/ko/#faq",
+   "inLanguage": "ko",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "banner-loop는 무엇인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "banner-loop는 OpenAI Codex와 Claude Code에서 쓰는 무료(MIT) 히어로 배너 모션 디자인 플러그인입니다. Blender 장면을 끊김 없이 반복되는 5초짜리 32:9 웹사이트 배경 영상으로 렌더하고, HTML 제목을 올릴 수 있도록 가운데를 어둡고 차분하게 비워 둡니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "웹사이트 첫 화면에 반복 배경 영상을 넣으려면 어떻게 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "위에서 장면의 1920×540 MP4를 내려받고 ChatGPT 요청문을 복사하세요. 음소거 반복 재생, 포스터 이미지, 일시 정지 버튼, 모바일 잘림과 글자 대비를 고려한 코드를 요청하며, 동작 줄이기를 켠 사용자에게는 포스터만 보여 줍니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Canva 같은 배너 디자인 도구인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아닙니다. 정지 이미지 배너가 아니라 움직이는 배경 영상을 만듭니다. 제목은 영상 위의 HTML 텍스트로 남기 때문에 다시 렌더하지 않고 고치거나 번역할 수 있고, 검색 엔진과 스크린 리더도 읽을 수 있습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "영상을 쓰려면 Blender가 필요한가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아니요. v0.2.0 릴리스의 MP4 20개는 바로 쓸 수 있습니다. 장면을 새로 만들거나 고쳐 렌더할 때만 Bash, Blender 5.x, Node.js 20+, FFmpeg, Python과 NumPy, Pillow가 필요합니다. 3840×1080 AI 업스케일은 Apple 실리콘과 macOS 26 이상에서 지원합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "영상 크기와 형식은 어떻게 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "각 영상은 30fps 150프레임(5초)이며 BT.709 색공간의 H.264 MP4로 1920×540과 3840×1080 두 가지입니다. 1920×540 파일은 0.4~2.4MB입니다. 쇼츠용 1080×1920 같은 다른 크기는 loop.sh --size로 렌더할 수 있습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "반복 구간이 튀는지 어떻게 검사하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "완성된 MP4를 디코딩해 마지막 프레임과 첫 프레임 사이의 차이를 평소 프레임 간 차이와 비교합니다. 프레임 밝기가 평균에서 ±10% 넘게 바뀌거나 흰 제목과 겹치는 중앙 30% 영역에 밝은 부분이 있으면 확인 필요로 표시합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "상업적으로 써도 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네. 코드는 MIT, 텍스처는 Poly Haven의 CC0이고 나머지는 모두 절차적으로 만듭니다. 직접 렌더한 영상은 사용자의 것이며 Blender의 GPL은 프로그램에만 적용되고 결과물에는 적용되지 않습니다."
+     }
+    }
+   ]
+  }
+ ]
 }</script>
   <script defer src="../guide.js"></script>
 </head>
@@ -52,8 +393,8 @@
 <main>
   <div class="title">
     <div>
-      <div class="kicker">Blender × OpenAI Codex · Claude Code</div>
-      <h1>웹사이트 배경 영상</h1>
+      <div class="kicker">히어로 배너 모션 디자인 · Blender × OpenAI Codex · Claude Code</div>
+      <h1>웹사이트 히어로 배너 배경 영상</h1>
     </div>
     <p>배경 영상 10종에 내 문구를 올려 보세요. ChatGPT로 웹페이지에 넣을 코드를 만들거나 Codex와 Claude Code로 새 장면을 렌더할 수 있습니다.</p>
   </div>
@@ -134,6 +475,25 @@ claude plugin install banner-loop@banner-loop</code></pre>
       </table>
       <p class="small">v0.2.0의 1920×540 MP4를 디코딩해 밝기를 0~255로 측정했습니다. 반복 차이가 평균 차이의 1.5배에 0.5를 더한 값보다 크거나 프레임 밝기가 평균에서 ±10%를 벗어나거나 중앙 30% 영역의 99.9백분위 밝기가 160을 넘으면 확인이 필요합니다. 모바일에서는 화면이 잘리므로 실제 글자 대비도 확인하세요.</p>
       <p><a href="https://github.com/opskill/banner-loop/blob/main/docs/measurements.md">두 해상도 전체 결과와 검사 방법</a></p>
+    </div>
+  </section>
+  <section id="faq">
+    <div><div class="kicker">03 / 자주 묻는 질문</div><h2>자주 묻는 질문</h2></div>
+    <div>
+      <h3>banner-loop는 무엇인가요?</h3>
+      <p>banner-loop는 OpenAI Codex와 Claude Code에서 쓰는 무료(MIT) 히어로 배너 모션 디자인 플러그인입니다. Blender 장면을 끊김 없이 반복되는 5초짜리 32:9 웹사이트 배경 영상으로 렌더하고, HTML 제목을 올릴 수 있도록 가운데를 어둡고 차분하게 비워 둡니다.</p>
+      <h3>웹사이트 첫 화면에 반복 배경 영상을 넣으려면 어떻게 하나요?</h3>
+      <p>위에서 장면의 1920×540 MP4를 내려받고 ChatGPT 요청문을 복사하세요. 음소거 반복 재생, 포스터 이미지, 일시 정지 버튼, 모바일 잘림과 글자 대비를 고려한 코드를 요청하며, 동작 줄이기를 켠 사용자에게는 포스터만 보여 줍니다.</p>
+      <h3>Canva 같은 배너 디자인 도구인가요?</h3>
+      <p>아닙니다. 정지 이미지 배너가 아니라 움직이는 배경 영상을 만듭니다. 제목은 영상 위의 HTML 텍스트로 남기 때문에 다시 렌더하지 않고 고치거나 번역할 수 있고, 검색 엔진과 스크린 리더도 읽을 수 있습니다.</p>
+      <h3>영상을 쓰려면 Blender가 필요한가요?</h3>
+      <p>아니요. v0.2.0 릴리스의 MP4 20개는 바로 쓸 수 있습니다. 장면을 새로 만들거나 고쳐 렌더할 때만 Bash, Blender 5.x, Node.js 20+, FFmpeg, Python과 NumPy, Pillow가 필요합니다. 3840×1080 AI 업스케일은 Apple 실리콘과 macOS 26 이상에서 지원합니다.</p>
+      <h3>영상 크기와 형식은 어떻게 되나요?</h3>
+      <p>각 영상은 30fps 150프레임(5초)이며 BT.709 색공간의 H.264 MP4로 1920×540과 3840×1080 두 가지입니다. 1920×540 파일은 0.4~2.4MB입니다. 쇼츠용 1080×1920 같은 다른 크기는 loop.sh --size로 렌더할 수 있습니다.</p>
+      <h3>반복 구간이 튀는지 어떻게 검사하나요?</h3>
+      <p>완성된 MP4를 디코딩해 마지막 프레임과 첫 프레임 사이의 차이를 평소 프레임 간 차이와 비교합니다. 프레임 밝기가 평균에서 ±10% 넘게 바뀌거나 흰 제목과 겹치는 중앙 30% 영역에 밝은 부분이 있으면 확인 필요로 표시합니다.</p>
+      <h3>상업적으로 써도 되나요?</h3>
+      <p>네. 코드는 MIT, 텍스처는 Poly Haven의 CC0이고 나머지는 모두 절차적으로 만듭니다. 직접 렌더한 영상은 사용자의 것이며 Blender의 GPL은 프로그램에만 적용되고 결과물에는 적용되지 않습니다.</p>
     </div>
   </section>
 </main>
